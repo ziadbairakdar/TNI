@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+
+<html data-theme="dark" lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>True News Identifier</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%20role%3D%22img%22%20aria-label%3D%22TNI%20logo%22%3E%20%20%3Cdefs%3E%20%20%20%20%3ClinearGradient%20id%3D%22tniG%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%233b82f6%22/%3E%20%20%20%20%20%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2314b8a6%22/%3E%20%20%20%20%3C/linearGradient%3E%20%20%3C/defs%3E%20%20%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2260%22%20height%3D%2260%22%20rx%3D%2216%22%20fill%3D%22url%28%23tniG%29%22/%3E%20%20%3Ccircle%20cx%3D%2228%22%20cy%3D%2228%22%20r%3D%2214%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%225%22/%3E%20%20%3Cpath%20d%3D%22M38.5%2038.5%20L50%2050%22%20stroke%3D%22%23fff%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22/%3E%20%20%3Cpath%20d%3D%22M21.5%2028.5%20l4.5%204.5%20l8.5%20-9%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
-<meta name="claude:search" content="A page for checking whether an uploaded image or video looks AI-generated, with a Settings panel, a source check and a saved history. Users can read it in any language they choose.">
+<link href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%20role%3D%22img%22%20aria-label%3D%22TNI%20logo%22%3E%20%20%3Cdefs%3E%20%20%20%20%3ClinearGradient%20id%3D%22tniG%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%233b82f6%22/%3E%20%20%20%20%20%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2314b8a6%22/%3E%20%20%20%20%3C/linearGradient%3E%20%20%3C/defs%3E%20%20%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2260%22%20height%3D%2260%22%20rx%3D%2216%22%20fill%3D%22url%28%23tniG%29%22/%3E%20%20%3Ccircle%20cx%3D%2228%22%20cy%3D%2228%22%20r%3D%2214%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%225%22/%3E%20%20%3Cpath%20d%3D%22M38.5%2038.5%20L50%2050%22%20stroke%3D%22%23fff%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22/%3E%20%20%3Cpath%20d%3D%22M21.5%2028.5%20l4.5%204.5%20l8.5%20-9%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E" rel="icon"/>
+<meta content="A page for checking whether an uploaded image or video looks AI-generated, with a Settings panel, a source check and a saved history. Users can read it in any language they choose." name="claude:search"/>
 <style>
   :root {
     --bg: #fff; --card: #fff; --ink: #111; --muted: #6b6b72; --soft: #f5f5f7; --line: #e5e5ea;
@@ -176,6 +177,7 @@
   .auth-card { max-width: 440px; margin: 1.4rem auto 0; text-align: center; }
   .auth-title { margin: .2rem 0 .3rem; font-size: 1.5rem; }
   .auth-sub { margin: 0 0 1.2rem; }
+  #accountCard { display: none !important; }
   .provider-list { display: flex; flex-direction: column; gap: .6rem; }
   .provider { display: flex; align-items: center; justify-content: center; gap: .7rem; padding: .8rem 1rem; border: 1px solid var(--line); border-radius: 12px; background: var(--soft); color: var(--ink); text-decoration: none; font-weight: 600; word-break: normal; }
   .provider:hover { border-color: var(--accent); }
@@ -296,631 +298,402 @@
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="tniLogo" viewBox="0 0 64 64">
-  <defs>
-    <linearGradient id="tniGrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#3b82f6"/>
-      <stop offset="1" stop-color="#14b8a6"/>
-    </linearGradient>
-  </defs>
-  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#tniGrad)"/>
-  <circle cx="28" cy="28" r="14" fill="none" stroke="#fff" stroke-width="5"/>
-  <path d="M38.5 38.5 L50 50" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
-  <path d="M21.5 28.5 l4.5 4.5 l8.5 -9" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<svg aria-hidden="true" height="0" style="position:absolute" width="0"><symbol id="tniLogo" viewbox="0 0 64 64">
+<defs>
+<lineargradient id="tniGrad" x1="0" x2="1" y1="0" y2="1">
+<stop offset="0" stop-color="#3b82f6"></stop>
+<stop offset="1" stop-color="#14b8a6"></stop>
+</lineargradient>
+</defs>
+<rect fill="url(#tniGrad)" height="60" rx="16" width="60" x="2" y="2"></rect>
+<circle cx="28" cy="28" fill="none" r="14" stroke="#fff" stroke-width="5"></circle>
+<path d="M38.5 38.5 L50 50" stroke="#fff" stroke-linecap="round" stroke-width="6"></path>
+<path d="M21.5 28.5 l4.5 4.5 l8.5 -9" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path>
 </symbol></svg>
-<div id="lockScreen" class="lockscreen" hidden>
-  <div class="lockbox">
-    <div class="auth-logo"><svg class="logo-auth" viewBox="0 0 64 64" aria-hidden="true"><use href="#tniLogo"/></svg></div>
-    <h2>True News Identifier is locked</h2>
-    <p class="meta">Enter your PIN to open the app.</p>
-    <p><input type="password" id="unlockPin" class="source-input" inputmode="numeric" maxlength="8" placeholder="PIN" autocomplete="current-password"></p>
-    <p><button id="unlockButton" type="button">Unlock</button></p>
-    <p id="unlockStatus" class="meta"></p>
-  </div>
+
+<div class="drawer-shade" hidden="" id="drawerShade"></div>
+<aside aria-hidden="true" aria-label="Settings menu" class="drawer" id="drawer">
+<div class="drawer-head">
+<span class="drawer-title"><svg aria-hidden="true" class="logo-small" viewbox="0 0 64 64"><use href="#tniLogo"></use></svg><span>Settings</span></span>
 </div>
-<div id="drawerShade" class="drawer-shade" hidden></div>
-<aside id="drawer" class="drawer" aria-label="Settings menu" aria-hidden="true">
-  <div class="drawer-head">
-    <span class="drawer-title"><svg class="logo-small" viewBox="0 0 64 64" aria-hidden="true"><use href="#tniLogo"/></svg><span>Settings</span></span>
-  </div>
-  <ul class="drawer-list">
-    <li><button type="button" id="drawerHome" class="drawer-item">Home</button></li>
-    <li><button type="button" class="drawer-item" data-open="secProfile" data-title="My Profile">My Profile</button></li>
-    <li><button type="button" id="drawerPlans" class="drawer-item">Subscription</button></li>
-    <li><button type="button" class="drawer-item" data-open="secGeneral" data-sub="language,theme,connections,share,reset" data-title="Preferences">Preferences</button></li>
-    <li>
-      <button type="button" class="drawer-item drawer-parent" aria-expanded="false">Security and Privacy<span class="chev" aria-hidden="true"></span></button>
-      <ul class="drawer-sub" hidden>
-        <li><button type="button" class="drawer-item" data-open="secSecurity" data-sub="password" data-title="Password and passkeys">Password and passkeys</button></li>
-        <li><button type="button" class="drawer-item" data-open="secSecurity" data-sub="data" data-title="Your data">Your data</button></li>
-        <li><button type="button" class="drawer-item" data-open="secSecurity" data-sub="privacy" data-title="Privacy">Privacy</button></li>
-      </ul>
-    </li>
-    <li>
-      <button type="button" class="drawer-item drawer-parent" aria-expanded="false">Help and About<span class="chev" aria-hidden="true"></span></button>
-      <ul class="drawer-sub" hidden>
-        <li><button type="button" class="drawer-item" data-open="secGeneral" data-sub="howto" data-title="How to use it">How to use it</button></li>
-        <li><button type="button" class="drawer-item" data-open="secGeneral" data-sub="about" data-title="About">About</button></li>
-        <li><button type="button" class="drawer-item" data-open="secGeneral" data-sub="aboutus" data-title="About us">About us</button></li>
-        <li><button type="button" class="drawer-item" data-open="secGeneral" data-sub="limits" data-title="Limits">Limits</button></li>
-        <li><button type="button" class="drawer-item" data-open="secGeneral" data-sub="feedback" data-title="Feedback">Feedback</button></li>
-      </ul>
-    </li>
-    <li><button type="button" id="drawerLogout" class="drawer-item drawer-logout">Logout</button></li>
-  </ul>
+<ul class="drawer-list">
+<li><button class="drawer-item" id="drawerHome" type="button">Home</button></li>
+
+<li><button class="drawer-item" id="drawerPlans" type="button">Subscription</button></li>
+<li><button class="drawer-item" data-open="secGeneral" data-sub="language,theme,connections,share,reset" data-title="Preferences" type="button">Preferences</button></li>
+<li>
+<button aria-expanded="false" class="drawer-item drawer-parent" type="button">Security and Privacy<span aria-hidden="true" class="chev"></span></button>
+<ul class="drawer-sub" hidden="">
+
+<li><button class="drawer-item" data-open="secSecurity" data-sub="data" data-title="Your data" type="button">Your data</button></li>
+<li><button class="drawer-item" data-open="secSecurity" data-sub="privacy" data-title="Privacy" type="button">Privacy</button></li>
+</ul>
+</li>
+<li>
+<button aria-expanded="false" class="drawer-item drawer-parent" type="button">Help and About<span aria-hidden="true" class="chev"></span></button>
+<ul class="drawer-sub" hidden="">
+<li><button class="drawer-item" data-open="secGeneral" data-sub="howto" data-title="How to use it" type="button">How to use it</button></li>
+<li><button class="drawer-item" data-open="secGeneral" data-sub="about" data-title="About" type="button">About</button></li>
+<li><button class="drawer-item" data-open="secGeneral" data-sub="aboutus" data-title="About us" type="button">About us</button></li>
+<li><button class="drawer-item" data-open="secGeneral" data-sub="limits" data-title="Limits" type="button">Limits</button></li>
+<li><button class="drawer-item" data-open="secGeneral" data-sub="feedback" data-title="Feedback" type="button">Feedback</button></li>
+</ul>
+</li>
+<li></li>
+</ul>
 </aside>
 <div class="topbar">
-  <span class="row"><button id="settingsToggle" type="button" class="ghost" aria-label="Open menu">&#9776; Settings</button>
-  <button id="settingsBack" type="button" class="ghost" hidden>&larr; Home</button></span>
-  <div class="authlinks">
-    <button id="installApp" type="button" hidden>Install as Mac app</button>
-    <button id="openLogin" type="button">Log in</button>
-    <button id="openSignup" type="button" class="ghost">Sign up</button>
-    <button id="signedInChip" type="button" class="ghost signed-chip" hidden><span id="chipInitial" class="chip-initial" aria-hidden="true"></span><img id="chipAvatar" alt="" hidden><span id="chipName">Account</span></button>
-  </div>
+<span class="row"><button aria-label="Open menu" class="ghost" id="settingsToggle" type="button">☰ Settings</button>
+<button class="ghost" hidden="" id="settingsBack" type="button">← Home</button></span>
+<div class="authlinks">
+<button hidden="" id="installApp" type="button">Install as Mac app</button>
+
+
+
+</div>
 </div>
 <div>
-  <h1 id="appTitle" class="app-title"><svg class="logo-title" viewBox="0 0 64 64" aria-hidden="true"><use href="#tniLogo"/></svg><span>True News Identifier</span></h1>
-  <p class="sub">Upload an image or video to check whether it looks AI-generated, then find where it first appeared.</p>
+<h1 class="app-title" id="appTitle"><svg aria-hidden="true" class="logo-title" viewbox="0 0 64 64"><use href="#tniLogo"></use></svg><span>True News Identifier</span></h1>
+<p class="sub">Upload an image or video to check whether it looks AI-generated, then find where it first appeared.</p>
+</div>
+<div class="card paywall" hidden="" id="paywall">
+<button class="auth-back ghost" id="paywallBack" type="button">← Back</button>
+<h2 class="auth-title" id="paywallTitle">You have used your 10 free checks</h2>
+<p class="meta auth-sub" id="paywallSub">Choose a plan to keep checking images and videos.</p>
+<div class="plans">
+<div class="plan plan-pro" data-plan="pro">
+<h3 class="plan-name">Pro</h3>
+<p class="plan-price"><span class="plan-amount">2.900</span> <span class="plan-cur">OMR / month</span></p>
+<p class="meta plan-sub">100 checks a month</p>
+<ul class="plan-feats"><li>100 picture and video checks a month</li><li>TNI's AI judgment with a confidence percentage</li><li>Hidden AI tag scan</li><li>Save your checks</li></ul>
+<button class="plan-choose" data-plan="pro" type="button">Choose Pro</button>
+</div>
+<div class="plan plan-maxpro" data-plan="maxpro">
+<span class="plan-badge">Most popular</span><h3 class="plan-name">Max Pro</h3>
+<p class="plan-price"><span class="plan-amount">5.900</span> <span class="plan-cur">OMR / month</span></p>
+<p class="meta plan-sub">500 checks a month</p>
+<ul class="plan-feats"><li>500 checks a month</li><li>Everything in Pro</li><li>Check sources on the web</li><li>Deeper search on close calls</li><li>Videos up to 500 MB</li></ul>
+<button class="plan-choose" data-plan="maxpro" type="button">Choose Max Pro</button>
+</div>
+<div class="plan plan-premium" data-plan="premium">
+<h3 class="plan-name">Premium</h3>
+<p class="plan-price"><span class="plan-amount">9.900</span> <span class="plan-cur">OMR / month</span></p>
+<p class="meta plan-sub">Unlimited checks</p>
+<ul class="plan-feats"><li>Unlimited checks, no monthly limit</li><li>Everything in Max Pro</li><li>Translation into any language</li></ul>
+<button class="plan-choose" data-plan="premium" type="button">Choose Premium</button>
+</div>
+</div>
+<p class="plan-status" id="planStatus"></p>
+<p class="meta plan-note">Demo version: choosing a plan turns it on straight away. No payment is taken and no card details are asked for.</p>
 </div>
 
-<div id="paywall" class="card paywall" hidden>
-  <button type="button" class="auth-back ghost" id="paywallBack">&larr; Back</button>
-  <h2 class="auth-title" id="paywallTitle">You have used your 10 free checks</h2>
-  <p class="meta auth-sub" id="paywallSub">Choose a plan to keep checking images and videos.</p>
-  <div class="plans">
-    <div class="plan plan-pro" data-plan="pro">
-      <h3 class="plan-name">Pro</h3>
-      <p class="plan-price"><span class="plan-amount">2.900</span> <span class="plan-cur">OMR / month</span></p>
-      <p class="meta plan-sub">100 checks a month</p>
-      <ul class="plan-feats"><li>100 picture and video checks a month</li><li>TNI's AI judgment with a confidence percentage</li><li>Hidden AI tag scan</li><li>Save your checks</li></ul>
-      <button type="button" class="plan-choose" data-plan="pro">Choose Pro</button>
-    </div>
-    <div class="plan plan-maxpro" data-plan="maxpro">
-      <span class="plan-badge">Most popular</span><h3 class="plan-name">Max Pro</h3>
-      <p class="plan-price"><span class="plan-amount">5.900</span> <span class="plan-cur">OMR / month</span></p>
-      <p class="meta plan-sub">500 checks a month</p>
-      <ul class="plan-feats"><li>500 checks a month</li><li>Everything in Pro</li><li>Check sources on the web</li><li>Deeper search on close calls</li><li>Videos up to 500 MB</li></ul>
-      <button type="button" class="plan-choose" data-plan="maxpro">Choose Max Pro</button>
-    </div>
-    <div class="plan plan-premium" data-plan="premium">
-      <h3 class="plan-name">Premium</h3>
-      <p class="plan-price"><span class="plan-amount">9.900</span> <span class="plan-cur">OMR / month</span></p>
-      <p class="meta plan-sub">Unlimited checks</p>
-      <ul class="plan-feats"><li>Unlimited checks, no monthly limit</li><li>Everything in Max Pro</li><li>Translation into any language</li></ul>
-      <button type="button" class="plan-choose" data-plan="premium">Choose Premium</button>
-    </div>
-  </div>
-  <p id="planStatus" class="plan-status"></p>
-  <p class="meta plan-note">Demo version: choosing a plan turns it on straight away. No payment is taken and no card details are asked for.</p>
+
+
+<div class="card settings" hidden="" id="settings">
+<h2 class="settings-title" id="settingsTitle">Settings</h2>
+
+
+<section class="group" hidden="" id="secSecurity">
+<h3 class="group-title">Security and privacy</h3>
+
+<details class="info" data-sub="data">
+<summary>Your data</summary>
+<p>Here you can see what TNI keeps about you and delete it. Each button asks you to confirm first.</p>
+<div class="sec-card">
+<div aria-hidden="true" class="sec-icon">📋</div>
+<div class="sec-body">
+<strong>Saved checks</strong>
+<p class="meta">The results you saved with <strong>Save this check</strong>. <span id="checksCount"></span></p>
 </div>
-
-<div id="authLoggedOut" class="card auth-card" hidden>
-  <div class="gate-icon" aria-hidden="true">&#128075;</div>
-  <h2 class="auth-title" style="margin-top:.4rem">You have logged out</h2>
-  <p class="meta auth-sub">What would you like to do next?</p>
-  <button type="button" id="outLogin" class="auth-wide">Log in</button>
-  <button type="button" id="outSignup" class="auth-wide ghost">Sign up</button>
-  <button type="button" id="outGuest" class="auth-wide ghost">Continue as a guest</button>
+<button class="danger-btn" id="deleteAllChecks" type="button">Delete all</button>
 </div>
-
-<div id="authLogin" class="card auth-card" hidden>
-  <button type="button" class="auth-back ghost" aria-label="Go back">&larr; Back</button>
-  <div class="auth-logo"><svg class="logo-auth" viewBox="0 0 64 64" aria-hidden="true"><use href="#tniLogo"/></svg></div>
-  <h2 class="auth-title">Log in to TNI</h2>
-  <p class="meta auth-sub">Welcome back. Log in with your email, or continue another way.</p>
-  <form id="localLoginForm" class="auth-form" novalidate>
-    <input type="email" id="loginEmail" class="source-input" placeholder="Email" autocomplete="username" maxlength="120" required>
-    <input type="password" id="loginPassword" class="source-input" placeholder="Password" autocomplete="current-password" maxlength="128" required>
-    <button type="submit" class="auth-wide">Log in</button>
-    <p id="loginStatus" class="meta auth-status-line"></p>
-  </form>
-  <div id="rememberedBox" class="remembered" hidden>
-    <p class="meta remembered-title">Saved accounts on this device. Press one to log in.</p>
-    <div id="rememberedList" class="remembered-list"></div>
-  </div>
-  <p class="auth-note">Email accounts are kept on this device only. Use a password you don't use anywhere else.</p>
-      <p><button type="button" id="continueGuest" class="ghost">Continue as a guest</button></p>
-  <div class="auth-switch">Don't have an account?</div>
-  <button type="button" id="toSignup" class="auth-wide">Sign up</button>
+<div class="sec-card">
+<div aria-hidden="true" class="sec-icon">👤</div>
+<div class="sec-body">
+<strong>Email account on this device</strong>
+<p class="meta" id="localAcctInfo">No email account is logged in on this device.</p>
 </div>
-
-<div id="authSignup" class="card auth-card" hidden>
-  <button type="button" class="auth-back ghost" aria-label="Go back">&larr; Back</button>
-  <div class="auth-logo"><svg class="logo-auth" viewBox="0 0 64 64" aria-hidden="true"><use href="#tniLogo"/></svg></div>
-  <h2 class="auth-title">Create your TNI account</h2>
-  <p class="meta auth-sub">Save your checks, set up your profile and use TNI on every device.</p>
-  <form id="localSignupForm" class="auth-form" novalidate>
-    <div class="form-row">
-      <input type="text" id="signupFirst" class="source-input" placeholder="Name" autocomplete="given-name" maxlength="40" required>
-      <input type="text" id="signupLast" class="source-input" placeholder="Surname" autocomplete="family-name" maxlength="40" required>
-    </div>
-    <input type="email" id="signupEmail" class="source-input" placeholder="Email" autocomplete="username" maxlength="120" required>
-    <div class="form-row phone-row">
-      <div class="dial-picker">
-        <button type="button" id="dialButton" class="dial-button" aria-haspopup="listbox" aria-expanded="false"><span id="dialLabel">Country</span><span class="dial-caret" aria-hidden="true"></span></button>
-        <input type="hidden" id="signupDial" value="">
-        <div id="dialPanel" class="dial-panel" hidden>
-          <input type="text" id="dialSearch" class="source-input" placeholder="Type a country or code" autocomplete="off" aria-label="Search countries">
-          <ul id="dialList" class="dial-list" role="listbox"></ul>
-        </div>
-      </div>
-      <input type="tel" id="signupPhone" class="source-input" placeholder="Phone number" autocomplete="tel-national" inputmode="tel" maxlength="20" required>
-    </div>
-    <input type="password" id="signupPassword" class="source-input" placeholder="Password (at least 8 characters)" autocomplete="new-password" maxlength="128" required>
-    <input type="password" id="signupPassword2" class="source-input" placeholder="Repeat password" autocomplete="new-password" maxlength="128" required>
-    <button type="submit" class="auth-wide">Create account</button>
-    <p id="signupStatus" class="meta auth-status-line"></p>
-  </form>
-  <p class="auth-note">Email accounts are kept on this device only. Use a password you don't use anywhere else.</p>
-  <div class="auth-switch">Already have an account?</div>
-  <button type="button" id="toLogin" class="auth-wide ghost">Log in</button>
-  <p class="guest-row"><button type="button" id="signupGuest" class="ghost">Continue as a guest</button></p>
+<button class="danger-btn" disabled="" id="deleteLocalAccount" type="button">Delete account</button>
 </div>
-
-<div id="settings" class="card settings" hidden>
-  <h2 id="settingsTitle" class="settings-title">Settings</h2>
-
-
-  <section id="secProfile" class="group" hidden>
-    <h3 class="group-title">Profile</h3>
-    <div id="profileGate" class="gate">
-      <div class="gate-icon" aria-hidden="true">&#128100;</div>
-      <p class="gate-title">You need to sign up or log in</p>
-      <p class="meta">Log in or create an account to see and edit your profile.</p>
-      <p class="row gate-actions"><button type="button" id="gateLogin">Log in</button> <button type="button" id="gateSignup" class="ghost">Sign up</button></p>
-    </div>
-    <div class="profile-head">
-      <div class="avatar-wrap">
-        <button id="avatarButton" type="button" class="avatar-btn" aria-haspopup="true" aria-expanded="false" aria-label="Change profile picture" disabled>
-          <img id="avatarImg" class="avatar" alt="Profile picture" hidden>
-          <span id="avatarFallback" class="avatar avatar-fallback" aria-hidden="true">?</span>
-          <span class="avatar-badge" aria-hidden="true">&#9998;</span>
-        </button>
-        <div id="avatarMenu" class="avatar-menu" role="menu" hidden>
-          <button type="button" role="menuitem" id="avatarFromFiles">Choose from files</button>
-          <button type="button" role="menuitem" id="avatarFromGallery">Choose from photos</button>
-          <button type="button" role="menuitem" id="avatarRemove" class="danger">Remove picture</button>
-        </div>
-        <input type="file" id="avatarFile" accept="image/png,image/jpeg,image/webp" hidden>
-        <input type="file" id="avatarGallery" accept="image/*" hidden>
-      </div>
-      <div class="profile-id">
-        <p id="profileNameShown" class="profile-name">Not signed in</p>
-        <input type="text" id="profileName" class="source-input" maxlength="80" placeholder="Your full name" aria-label="Full name" hidden>
-        <p id="profileEmailShown" class="meta"></p>
-      </div>
-      <button id="profileEdit" type="button" class="ghost" disabled>Edit</button>
-    </div>
-
-    <div class="field">
-      <span>Email</span>
-      <span id="profileEmail" class="email-text">Checking...</span>
-      <input type="email" id="profileEmailInput" class="source-input" maxlength="120" placeholder="you@example.com" aria-label="Email" hidden>
-      <span id="profileEmailNote" class="meta"></span>
-    </div>
-    <p id="acctButtons" class="row" hidden>
-      <button type="button" id="openChangeEmail" class="ghost">Change email</button>
-      <button type="button" id="openChangePassword" class="ghost">Change password</button>
-    </p>
-
-    <div class="field">
-      <span>Profile description</span>
-      <p id="profileBioShown" class="bio-text">No description yet.</p>
-      <textarea id="profileBio" rows="3" class="source-input" maxlength="300" placeholder="A short description about you" hidden></textarea>
-    </div>
-    <p id="profileEditActions" class="row" hidden><button id="profileDone" type="button">Done</button> <button id="profileCancel" type="button" class="ghost">Cancel</button></p>
-    <p id="profileStatus" class="meta"></p>
-    <p class="meta">Your profile is stored privately under your TNI account. Only you can see it.</p>
-
-    <p id="accountInfo" hidden></p>
-  </section>
-
-  <section id="secChangeEmail" class="group" hidden>
-    <p class="meta">You are changing the email you log in to TNI with.</p>
-    <div class="field">
-      <span>Current email</span>
-      <span id="currentEmailShown" class="email-text"></span>
-    </div>
-    <form id="changeEmailForm" class="auth-form" novalidate>
-      <label class="field"><span>New email</span>
-        <input type="email" id="newEmail" class="source-input" placeholder="you@example.com" autocomplete="email" maxlength="120"></label>
-      <label class="field"><span>Your password</span>
-        <input type="password" id="emailPassword" class="source-input" placeholder="Enter your password to confirm" autocomplete="current-password" maxlength="128"></label>
-      <p class="row"><button type="submit">Save new email</button> <button type="button" id="cancelChangeEmail" class="ghost">Cancel</button></p>
-      <p id="changeEmailStatus" class="meta"></p>
-    </form>
-  </section>
-
-  <section id="secSecurity" class="group" hidden>
-    <h3 class="group-title">Security and privacy</h3>
-
-    <details class="info" data-sub="password">
-      <summary>Password and passkeys</summary>
-      <p>Manage how you log in to TNI and lock the app on this device.</p>
-
-      <div class="sec-card sec-card-col">
-        <div class="sec-row">
-          <div class="sec-icon" aria-hidden="true">&#128273;</div>
-          <div class="sec-body">
-            <strong>Password</strong>
-            <p class="meta" id="pwIntro">Change the password of the email account you log in to TNI with.</p>
-          </div>
-        </div>
-        <form id="pwForm" class="auth-form pw-form" novalidate hidden>
-          <input type="password" id="pwCurrent" class="source-input" placeholder="Current password" autocomplete="current-password" maxlength="128">
-          <input type="password" id="pwNew" class="source-input" placeholder="New password (at least 8 characters)" autocomplete="new-password" maxlength="128">
-          <input type="password" id="pwNew2" class="source-input" placeholder="Repeat new password" autocomplete="new-password" maxlength="128">
-          <p class="row"><button type="submit">Change password</button></p>
-        </form>
-        <p class="row" id="pwLoginRow" hidden><button type="button" id="pwLogin" class="ghost">Log in</button></p>
-        <p id="pwStatus" class="meta"></p>
-      </div>
-
-      <div class="sec-card">
-        <div class="sec-icon" aria-hidden="true">&#128100;</div>
-        <div class="sec-body">
-          <strong>Passkeys</strong> <span class="badge badge-wait">Not available yet</span>
-          <p class="meta">Signing in with Face ID, Touch ID or a security key is not available in TNI yet. Use your email and password for now.</p>
-        </div>
-      </div>
-
-      <div class="sec-card sec-card-col">
-        <div class="sec-row">
-          <div class="sec-icon" aria-hidden="true">&#128274;</div>
-          <div class="sec-body"><strong>App lock</strong></div>
-        </div>
-      <p>Set a 4 to 8 digit PIN. The app asks for it each time you open it.</p>
-      <p id="lockState" class="meta">Checking...</p>
-      <div class="row">
-        <input type="password" id="lockPin" class="source-input" style="width:10rem" inputmode="numeric" maxlength="8" placeholder="New PIN" autocomplete="new-password">
-        <input type="password" id="lockPin2" class="source-input" style="width:10rem" inputmode="numeric" maxlength="8" placeholder="Repeat PIN" autocomplete="new-password">
-        <button id="lockSet" type="button" disabled>Set PIN</button>
-        <button id="lockRemove" type="button" class="ghost" hidden>Remove lock</button>
-      </div>
-      <p id="lockLoginRow" class="row" hidden><button type="button" id="lockLogin" class="ghost">Log in with email</button></p>
-      <p id="lockStatus" class="meta"></p>
-      <p class="meta">The lock hides the app on this screen. It does not protect your account itself.</p>
-      </div>
-
-    </details>
-
-    <details class="info" data-sub="data">
-      <summary>Your data</summary>
-      <p>Here you can see what TNI keeps about you and delete it. Each button asks you to confirm first.</p>
-
-      <div class="sec-card">
-        <div class="sec-icon" aria-hidden="true">&#128203;</div>
-        <div class="sec-body">
-          <strong>Saved checks</strong>
-          <p class="meta">The results you saved with <strong>Save this check</strong>. <span id="checksCount"></span></p>
-        </div>
-        <button id="deleteAllChecks" type="button" class="danger-btn">Delete all</button>
-      </div>
-
-      <div class="sec-card">
-        <div class="sec-icon" aria-hidden="true">&#128100;</div>
-        <div class="sec-body">
-          <strong>Email account on this device</strong>
-          <p class="meta" id="localAcctInfo">No email account is logged in on this device.</p>
-        </div>
-        <button id="deleteLocalAccount" type="button" class="danger-btn" disabled>Delete account</button>
-      </div>
-
-      <div class="sec-card">
-        <div class="sec-icon" aria-hidden="true">&#128187;</div>
-        <div class="sec-body">
-          <strong>Settings on this device</strong>
-          <p class="meta">Your theme, language and stored translations. Clearing them puts the theme back to dark and the language back to English.</p>
-        </div>
-        <button id="clearLocal" type="button" class="ghost">Clear</button>
-      </div>
-
-      <p id="dataStatus" class="meta"></p>
-    </details>
-
-    <details class="info" data-sub="privacy">
-      <summary>Privacy</summary>
-      <p class="meta">Choose what the app may do with your files and information. These choices are saved on this device.</p>
-
-      <label class="switch-row">
-        <span><strong>Let TNI look at my pictures</strong><br><span class="meta">Needed for TNI's judgment, Compare with TNI, Check sources and translation.</span></span>
-        <input type="checkbox" id="privClaude" class="switch" checked>
-      </label>
-      <label class="switch-row">
-        <span><strong>Search the web for my pictures</strong><br><span class="meta">Needed for Check sources. Search words describing your picture are sent to Parallel Search.</span></span>
-        <input type="checkbox" id="privWeb" class="switch" checked>
-      </label>
-      <label class="switch-row">
-        <span><strong>Save my checks to my account</strong><br><span class="meta">When off, the Save button is hidden and nothing new is stored.</span></span>
-        <input type="checkbox" id="privSave" class="switch" checked>
-      </label>
-      <label class="switch-row">
-        <span><strong>Remember theme and language on this device</strong><br><span class="meta">When off, they are cleared from this browser and reset each time you open the app.</span></span>
-        <input type="checkbox" id="privRemember" class="switch" checked>
-      </label>
-      <p id="privStatus" class="meta"></p>
-
-      <details class="info">
-        <summary>What the app stores and sends</summary>
-        <ul>
-          <li>Your file is read in your browser. It is not stored by this page.</li>
-          <li>When allowed, the picture or video frames are sent to TNI's AI when you press a TNI button. TNI's AI is powered by Claude, made by Anthropic.</li>
-          <li>Saved checks and your profile are stored under your own account. Nobody else can read them through this page.</li>
-          <li>When you change the language, the page text is sent to TNI's AI to be translated.</li>
-          <li>Files you upload to Google Lens or TinEye are subject to those sites' own policies.</li>
-        </ul>
-      </details>
-    </details>
-  </section>
-
-  <section id="secGeneral" class="group" hidden>
-    <h3 class="group-title">General</h3>
-    <div data-sub="language">
-    <label class="field-inline">
-      <span>Language</span>
-      <select id="langSelect" aria-label="Choose a language">
-        <option value="English">English</option>
-        <option value="Arabic">العربية (Arabic)</option>
-        <option value="Spanish">Español (Spanish)</option>
-        <option value="French">Français (French)</option>
-        <option value="German">Deutsch (German)</option>
-        <option value="Italian">Italiano (Italian)</option>
-        <option value="Portuguese">Português (Portuguese)</option>
-        <option value="Russian">Русский (Russian)</option>
-        <option value="Turkish">Türkçe (Turkish)</option>
-        <option value="Persian">فارسی (Persian)</option>
-        <option value="Urdu">اردو (Urdu)</option>
-        <option value="Hindi">हिन्दी (Hindi)</option>
-        <option value="Bengali">বাংলা (Bengali)</option>
-        <option value="Indonesian">Bahasa Indonesia (Indonesian)</option>
-        <option value="Malay">Bahasa Melayu (Malay)</option>
-        <option value="Chinese (Simplified)">简体中文 (Chinese, Simplified)</option>
-        <option value="Chinese (Traditional)">繁體中文 (Chinese, Traditional)</option>
-        <option value="Japanese">日本語 (Japanese)</option>
-        <option value="Korean">한국어 (Korean)</option>
-        <option value="Hebrew">עברית (Hebrew)</option>
-        <option value="Swahili">Kiswahili (Swahili)</option>
-      </select>
-    </label>
-    <p id="langStatus" class="meta"></p>
-    </div>
-
-    <div data-sub="theme">
-    <label class="field-inline">
-      <span>Theme</span>
-      <select id="theme">
-        <option value="dark">Dark</option>
-        <option value="light">Light</option>
-        <option value="grey">Grey</option>
-      </select>
-    </label>
-    </div>
-
-    <details class="info" data-sub="connections">
-      <summary>Connections</summary>
-      <div class="sec-card">
-        <div class="sec-icon" aria-hidden="true">&#128269;</div>
-        <div class="sec-body">
-          <strong>Parallel Search</strong> <span id="parallelBadge" class="badge badge-wait">Checking...</span>
-          <p class="meta">Lets TNI search the web for your picture when you press <strong>Check sources</strong>.</p>
-          <p id="parallelStatus" class="meta"></p>
-        </div>
-        <button id="checkParallel" type="button" class="ghost">Check again</button>
-      </div>
-      <div id="parallelHowTo" class="howto-mini" hidden>
-        <strong>How to connect it</strong>
-        <ol>
-          <li>Open your account <strong>Settings</strong>.</li>
-          <li>Go to <strong>Connectors</strong> and add <strong>Parallel Search</strong>.</li>
-          <li>Finish its sign-in, then come back and press <strong>Check again</strong>.</li>
-        </ol>
-      </div>
-    </details>
-
-  <details class="info" data-sub="reset">
-    <summary>Reset to default</summary>
-    <p>Puts the app's settings back to how they were at the start: dark theme, English, and no stored translations.</p>
-    <p>Your profile, app lock and saved checks are kept.</p>
-    <p class="row"><button id="resetDefaults" type="button">Reset to default</button> <button id="resetCancel" type="button" class="ghost" hidden>Cancel</button></p>
-    <p id="resetStatus" class="meta"></p>
-  </details>
-
-  <details class="info" data-sub="share">
-    <summary>Share</summary>
-    <p>Scan this code with a phone camera to open the True News Identifier website: https://ziadbairakdar.github.io/TNI/</p>
-    <div class="qr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 296 296" role="img" aria-label="QR code for the True News Identifier website"><g transform="scale(8)"><path fill="#fff" d="M0 0h37v37h-37z"/><path stroke="#111" d="M4 4.5h7M12 4.5h2M15 4.5h2M18 4.5h1M22 4.5h1M26 4.5h7M4 5.5h1M10 5.5h1M14 5.5h3M20 5.5h2M23 5.5h2M26 5.5h1M32 5.5h1M4 6.5h1M6 6.5h3M10 6.5h1M13 6.5h1M17 6.5h1M21 6.5h4M26 6.5h1M28 6.5h3M32 6.5h1M4 7.5h1M6 7.5h3M10 7.5h1M12 7.5h1M14 7.5h3M18 7.5h1M20 7.5h1M22 7.5h2M26 7.5h1M28 7.5h3M32 7.5h1M4 8.5h1M6 8.5h3M10 8.5h1M12 8.5h2M17 8.5h3M21 8.5h2M24 8.5h1M26 8.5h1M28 8.5h3M32 8.5h1M4 9.5h1M10 9.5h1M12 9.5h3M16 9.5h3M20 9.5h1M22 9.5h3M26 9.5h1M32 9.5h1M4 10.5h7M12 10.5h1M14 10.5h1M16 10.5h1M18 10.5h1M20 10.5h1M22 10.5h1M24 10.5h1M26 10.5h7M12 11.5h2M15 11.5h1M18 11.5h6M4 12.5h1M8 12.5h1M10 12.5h3M14 12.5h1M17 12.5h3M21 12.5h1M23 12.5h1M25 12.5h5M32 12.5h1M5 13.5h4M13 13.5h1M15 13.5h1M20 13.5h1M26 13.5h7M5 14.5h1M8 14.5h4M13 14.5h10M24 14.5h4M32 14.5h1M4 15.5h3M9 15.5h1M14 15.5h4M21 15.5h1M25 15.5h1M29 15.5h1M31 15.5h2M5 16.5h3M9 16.5h4M16 16.5h2M19 16.5h1M21 16.5h1M23 16.5h3M31 16.5h1M5 17.5h1M7 17.5h2M17 17.5h2M20 17.5h3M26 17.5h7M4 18.5h2M9 18.5h2M13 18.5h1M16 18.5h1M19 18.5h3M25 18.5h2M29 18.5h2M32 18.5h1M6 19.5h1M8 19.5h1M12 19.5h1M18 19.5h2M21 19.5h1M24 19.5h1M26 19.5h2M31 19.5h2M8 20.5h1M10 20.5h2M14 20.5h1M16 20.5h3M20 20.5h2M23 20.5h3M31 20.5h1M4 21.5h2M7 21.5h1M9 21.5h1M12 21.5h1M14 21.5h2M20 21.5h1M26 21.5h4M31 21.5h2M8 22.5h4M16 22.5h4M21 22.5h2M24 22.5h2M30 22.5h1M32 22.5h1M8 23.5h1M12 23.5h1M16 23.5h2M21 23.5h3M26 23.5h3M31 23.5h2M4 24.5h4M10 24.5h1M12 24.5h3M16 24.5h2M19 24.5h1M21 24.5h1M24 24.5h6M32 24.5h1M12 25.5h1M14 25.5h1M16 25.5h4M22 25.5h3M28 25.5h1M32 25.5h1M4 26.5h7M12 26.5h1M15 26.5h1M19 26.5h1M23 26.5h2M26 26.5h1M28 26.5h3M32 26.5h1M4 27.5h1M10 27.5h1M15 27.5h1M18 27.5h1M21 27.5h1M23 27.5h2M28 27.5h1M31 27.5h2M4 28.5h1M6 28.5h3M10 28.5h1M12 28.5h1M14 28.5h1M16 28.5h4M21 28.5h9M31 28.5h1M4 29.5h1M6 29.5h3M10 29.5h1M13 29.5h1M16 29.5h2M19 29.5h4M24 29.5h2M32 29.5h1M4 30.5h1M6 30.5h3M10 30.5h1M13 30.5h7M22 30.5h1M29 30.5h4M4 31.5h1M10 31.5h1M13 31.5h1M18 31.5h4M24 31.5h6M31 31.5h2M4 32.5h7M12 32.5h1M14 32.5h3M18 32.5h2M21 32.5h1M24 32.5h1M26 32.5h1M31 32.5h1"/></g></svg></div>
-  </details>
-
-  <details class="info" data-sub="about">
-    <summary>About</summary>
-    <p>True News Identifier checks whether an image or video looks AI-generated. It reads the file for AI tags, gives its own opinion on the picture or video frames, and gives you links to find where the file first appeared.</p>
-    <p>It does not prove whether something is real or fake. Use it as one signal, and confirm important claims with the original source.</p>
-  </details>
-
-  <details class="info" data-sub="aboutus">
-    <summary>About us</summary>
-    <p>TNI (True News Identifier) helps people check images and videos before they share them. Its AI features are powered by Claude, made by Anthropic.</p>
-  </details>
-
-  <details class="info" data-sub="howto">
-    <summary>How to use it</summary>
-    <div class="howto-switch" role="tablist" aria-label="Device">
-      <button type="button" class="howto-tab active" data-device="phone" role="tab" aria-selected="true">Phone</button>
-      <button type="button" class="howto-tab" data-device="laptop" role="tab" aria-selected="false">Laptop</button>
-    </div>
-    <ol class="howto-steps" data-device="phone">
-      <li class="howto-step">
-        <div class="howto-pic howto-phone"><svg viewBox="0 0 110 200" role="img" aria-label="Phone, step 1"><rect x="3.0" y="3.0" width="104.0" height="194.0" rx="16" fill="var(--card)" stroke="var(--muted)" stroke-width="2"/><rect x="40.0" y="9.0" width="30.0" height="5.0" rx="2.5" fill="var(--line)"/><text x="14.6" y="27.6" font-size="5.699999999999999" fill="var(--ink)" font-weight="700" text-anchor="start" font-family="-apple-system,system-ui,sans-serif">True News Identifier</text><rect x="14.6" y="33.6" width="80.8" height="76.5" rx="6" fill="var(--soft)" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 2"/><path d="M55.0 52.0 l-9.2 9.9 M55.0 52.0 l9.2 9.9 M55.0 52.0 v26.0" stroke="var(--accent)" stroke-width="2.2" fill="none" stroke-linecap="round"/><text x="55.0" y="96.3" font-size="4.800000000000001" fill="var(--ink)" font-weight="600" text-anchor="middle" font-family="-apple-system,system-ui,sans-serif">Choose File</text><rect x="14.6" y="116.1" width="56.6" height="3.0" rx="2" fill="var(--line)"/></svg></div>
-        <div class="howto-pic howto-laptop"><svg viewBox="0 0 240 160" role="img" aria-label="Laptop, step 1"><rect x="22.0" y="4.0" width="196.0" height="124.0" rx="8" fill="var(--card)" stroke="var(--muted)" stroke-width="2"/><text x="40.9" y="24.4" font-size="9.71111111111111" fill="var(--ink)" font-weight="700" text-anchor="start" font-family="-apple-system,system-ui,sans-serif">True News Identifier</text><rect x="40.9" y="34.6" width="158.2" height="52.2" rx="6" fill="var(--soft)" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 2"/><path d="M120.0 47.1 l-6.3 6.8 M120.0 47.1 l6.3 6.8 M120.0 47.1 v17.7" stroke="var(--accent)" stroke-width="2.2" fill="none" stroke-linecap="round"/><text x="120.0" y="77.4" font-size="8.177777777777777" fill="var(--ink)" font-weight="600" text-anchor="middle" font-family="-apple-system,system-ui,sans-serif">Choose File</text><rect x="40.9" y="97.0" width="110.8" height="5.1" rx="2" fill="var(--line)"/><path d="M6 132 H234 L222 152 H18 Z" fill="var(--soft)" stroke="var(--muted)" stroke-width="2" stroke-linejoin="round"/><rect x="102.0" y="134.0" width="36.0" height="4.0" rx="2" fill="var(--line)"/></svg></div>
-        <div class="howto-text"><span class="howto-num">1</span><strong>Upload</strong><p>Choose an image or video, or drop it onto the page. On a phone, tap <strong>Choose File</strong> and pick from your photos or files.</p></div>
-      </li>
-      <li class="howto-step">
-        <div class="howto-pic howto-phone"><svg viewBox="0 0 110 200" role="img" aria-label="Phone, step 2"><rect x="3.0" y="3.0" width="104.0" height="194.0" rx="16" fill="var(--card)" stroke="var(--muted)" stroke-width="2"/><rect x="40.0" y="9.0" width="30.0" height="5.0" rx="2.5" fill="var(--line)"/><text x="14.6" y="27.6" font-size="5.699999999999999" fill="var(--ink)" font-weight="700" text-anchor="start" font-family="-apple-system,system-ui,sans-serif">True News Identifier</text><rect x="14.6" y="33.6" width="80.8" height="61.2" rx="3" fill="#1e3a5f"/><circle cx="75.2" cy="52.0" r="7.3" fill="#fbbf24"/><path d="M14.6 94.8 L42.9 61.1 L63.1 82.6 L77.6 70.3 L95.4 94.8 Z" fill="#4ade80" opacity=".85"/><text x="14.6" y="102.6" font-size="5.1" fill="var(--ai)" font-weight="700" text-anchor="start" font-family="-apple-system,system-ui,sans-serif">Some AI tags found</text><rect x="14.6" y="106.2" width="72.8" height="2.7" rx="2" fill="var(--line)"/><rect x="14.6" y="111.6" width="60.6" height="2.7" rx="2" fill="var(--line)"/><rect x="14.6" y="117.0" width="48.5" height="2.7" rx="2" fill="var(--line)"/></svg></div>
-        <div class="howto-pic howto-laptop"><svg viewBox="0 0 240 160" role="img" aria-label="Laptop, step 2"><rect x="22.0" y="4.0" width="196.0" height="124.0" rx="8" fill="var(--card)" stroke="var(--muted)" stroke-width="2"/><text x="40.9" y="24.4" font-size="9.71111111111111" fill="var(--ink)" font-weight="700" text-anchor="start" font-family="-apple-system,system-ui,sans-serif">True News Identifier</text><rect x="40.9" y="34.6" width="158.2" height="41.8" rx="3" fill="#1e3a5f"/><circle cx="159.6" cy="47.1" r="5.0" fill="#fbbf24"/><path d="M40.9 76.3 L96.3 53.4 L135.8 68.0 L164.3 59.6 L199.1 76.3 Z" fill="#4ade80" opacity=".85"/><text x="40.9" y="89.6" font-size="8.688888888888888" fill="var(--ai)" font-weight="700" text-anchor="start" font-family="-apple-system,system-ui,sans-serif">Some AI tags found</text><rect x="40.9" y="95.8" width="142.4" height="4.6" rx="2" fill="var(--line)"/><rect x="40.9" y="105.0" width="118.7" height="4.6" rx="2" fill="var(--line)"/><rect x="40.9" y="114.2" width="94.9" height="4.6" rx="2" fill="var(--line)"/><path d="M6 132 H234 L222 152 H18 Z" fill="var(--soft)" stroke="var(--muted)" stroke-width="2" stroke-linejoin="round"/><rect x="102.0" y="134.0" width="36.0" height="4.0" rx="2" fill="var(--line)"/></svg></div>
-        <div class="howto-text"><span class="howto-num">2</span><strong>Read the result</strong><p>TNI reads the file for AI tags and judges the picture itself. It then shows the verdict, AI-generated or real, and how sure it is as a percentage. If it does not start by itself, press <strong>Ask TNI to judge this file</strong>.</p></div>
-      </li>
-      <li class="howto-step">
-        <div class="howto-pic howto-phone"><svg viewBox="0 0 110 200" role="img" aria-label="Phone, step 3"><rect x="3.0" y="3.0" width="104.0" height="194.0" rx="16" fill="var(--card)" stroke="var(--muted)" stroke-width="2"/><rect x="40.0" y="9.0" width="30.0" height="5.0" rx="2.5" fill="var(--line)"/><text x="14.6" y="27.6" font-size="5.699999999999999" fill="var(--ink)" font-weight="700" text-anchor="start" font-family="-apple-system,system-ui,sans-serif">True News Identifier</text><rect x="14.6" y="33.6" width="50.1" height="9.6" rx="4.800000000000001" fill="var(--btn)"/><text x="39.6" y="40.1" font-size="4.5" fill="var(--btn-ink)" font-weight="600" text-anchor="middle" font-family="-apple-system,system-ui,sans-serif">Check sources</text><circle cx="16.4" cy="50.7" r="1.1" fill="var(--accent)"/><rect x="19.4" y="49.2" width="64.7" height="3.0" rx="2" fill="var(--accent)"/><circle cx="16.4" cy="57.9" r="1.1" fill="var(--accent)"/><rect x="19.4" y="56.4" width="55.0" height="3.0" rx="2" fill="var(--accent)"/><circle cx="16.4" cy="65.1" r="1.1" fill="var(--accent)"/><rect x="19.4" y="63.6" width="45.3" height="3.0" rx="2" fill="var(--accent)"/><rect x="14.6" y="72.0" width="80.8" height="10.8" rx="4" fill="var(--soft)"/><rect x="17.0" y="75.0" width="56.6" height="2.4" rx="2" fill="var(--line)"/><rect x="17.0" y="79.2" width="40.4" height="2.4" rx="2" fill="var(--line)"/></svg></div>
-        <div class="howto-pic howto-laptop"><svg viewBox="0 0 240 160" role="img" aria-label="Laptop, step 3"><rect x="22.0" y="4.0" width="196.0" height="124.0" rx="8" fill="var(--card)" stroke="var(--muted)" stroke-width="2"/><text x="40.9" y="24.4" font-size="9.71111111111111" fill="var(--ink)" font-weight="700" text-anchor="start" font-family="-apple-system,system-ui,sans-serif">True News Identifier</text><rect x="40.9" y="34.6" width="98.1" height="16.4" rx="8.177777777777777" fill="var(--btn)"/><text x="89.9" y="45.7" font-size="7.666666666666666" fill="var(--btn-ink)" font-weight="600" text-anchor="middle" font-family="-apple-system,system-ui,sans-serif">Check sources</text><circle cx="43.9" cy="63.7" r="1.8" fill="var(--accent)"/><rect x="49.1" y="61.2" width="126.6" height="5.1" rx="2" fill="var(--accent)"/><circle cx="43.9" cy="76.0" r="1.8" fill="var(--accent)"/><rect x="49.1" y="73.4" width="107.6" height="5.1" rx="2" fill="var(--accent)"/><circle cx="43.9" cy="88.2" r="1.8" fill="var(--accent)"/><rect x="49.1" y="85.7" width="88.6" height="5.1" rx="2" fill="var(--accent)"/><rect x="40.9" y="100.0" width="158.2" height="18.4" rx="4" fill="var(--soft)"/><rect x="45.0" y="105.1" width="110.8" height="4.1" rx="2" fill="var(--line)"/><rect x="45.0" y="112.3" width="79.1" height="4.1" rx="2" fill="var(--line)"/><path d="M6 132 H234 L222 152 H18 Z" fill="var(--soft)" stroke="var(--muted)" stroke-width="2" stroke-linejoin="round"/><rect x="102.0" y="134.0" width="36.0" height="4.0" rx="2" fill="var(--line)"/></svg></div>
-        <div class="howto-text"><span class="howto-num">3</span><strong>Check sources</strong><p>Press <strong>Check sources</strong>. TNI searches the web for the picture and judges what the sources say. You can also paste the caption from its page and press <strong>Compare with TNI</strong>.</p></div>
-      </li>
-      <li class="howto-step">
-        <div class="howto-pic howto-phone"><svg viewBox="0 0 110 200" role="img" aria-label="Phone, step 4"><rect x="3.0" y="3.0" width="104.0" height="194.0" rx="16" fill="var(--card)" stroke="var(--muted)" stroke-width="2"/><rect x="40.0" y="9.0" width="30.0" height="5.0" rx="2.5" fill="var(--line)"/><text x="14.6" y="27.6" font-size="5.699999999999999" fill="var(--ink)" font-weight="700" text-anchor="start" font-family="-apple-system,system-ui,sans-serif">True News Identifier</text><rect x="14.6" y="33.6" width="80.8" height="21.6" rx="5" fill="var(--soft)" stroke="var(--line)" stroke-width="1"/><text x="17.6" y="40.2" font-size="3.3000000000000003" fill="var(--muted)" font-weight="600" text-anchor="start" font-family="-apple-system,system-ui,sans-serif">FINAL RESULT</text><text x="17.6" y="48.6" font-size="5.699999999999999" fill="var(--ai)" font-weight="700" text-anchor="start" font-family="-apple-system,system-ui,sans-serif">Likely AI-generated</text><rect x="14.6" y="60.6" width="50.1" height="9.6" rx="4.800000000000001" fill="var(--btn)"/><text x="39.6" y="67.1" font-size="4.32" fill="var(--btn-ink)" font-weight="600" text-anchor="middle" font-family="-apple-system,system-ui,sans-serif">Save this check</text></svg></div>
-        <div class="howto-pic howto-laptop"><svg viewBox="0 0 240 160" role="img" aria-label="Laptop, step 4"><rect x="22.0" y="4.0" width="196.0" height="124.0" rx="8" fill="var(--card)" stroke="var(--muted)" stroke-width="2"/><text x="40.9" y="24.4" font-size="9.71111111111111" fill="var(--ink)" font-weight="700" text-anchor="start" font-family="-apple-system,system-ui,sans-serif">True News Identifier</text><rect x="40.9" y="34.6" width="158.2" height="36.8" rx="5" fill="var(--soft)" stroke="var(--line)" stroke-width="1"/><text x="46.0" y="45.8" font-size="5.622222222222223" fill="var(--muted)" font-weight="600" text-anchor="start" font-family="-apple-system,system-ui,sans-serif">FINAL RESULT</text><text x="46.0" y="60.1" font-size="9.71111111111111" fill="var(--ai)" font-weight="700" text-anchor="start" font-family="-apple-system,system-ui,sans-serif">Likely AI-generated</text><rect x="40.9" y="80.6" width="98.1" height="16.4" rx="8.177777777777777" fill="var(--btn)"/><text x="89.9" y="91.7" font-size="7.359999999999999" fill="var(--btn-ink)" font-weight="600" text-anchor="middle" font-family="-apple-system,system-ui,sans-serif">Save this check</text><path d="M6 132 H234 L222 152 H18 Z" fill="var(--soft)" stroke="var(--muted)" stroke-width="2" stroke-linejoin="round"/><rect x="102.0" y="134.0" width="36.0" height="4.0" rx="2" fill="var(--line)"/></svg></div>
-        <div class="howto-text"><span class="howto-num">4</span><strong>Final result</strong><p>The <strong>Final result</strong> is at the top of the result. If the percentage is between 50 and 59, TNI offers an optional deeper search where you can add where you saw the file. Press <strong>Save this check</strong> to keep it, or <strong>Done</strong> to check another file.</p></div>
-      </li>
-    </ol>
-  </details>
-
-  <details class="info" data-sub="limits">
-    <summary>Limits</summary>
-    <ul>
-      <li>Images up to 50 MB (JPG, PNG, WEBP). Videos up to 500 MB (MP4, MOV, WEBM).</li>
-      <li>Files over 20 MB are checked for tags at the start and end only.</li>
-      <li>Videos are checked from three still frames, so short or fast clips may be judged less accurately.</li>
-      <li>The source check only sees what the web search returns, so it can miss the original.</li>
-      <li>The percentage is TNI's own confidence in its answer, not a measured score. The final result is its judgment based on the evidence shown, so it can be wrong.</li>
-      <li>The Free plan includes 10 checks in total. Paid plans in this demo only change the number of checks; no payment is taken.</li>
-    </ul>
-  </details>
-
-  <details class="info" data-sub="feedback">
-    <summary>Feedback</summary>
-    <p>Tell us what works, what doesn't, and what you'd like next. Every message is read by the TNI team.</p>
-
-    <div class="field">
-      <span>What is it about?</span>
-      <div class="chip-row" id="fbType" role="radiogroup" aria-label="Feedback type">
-        <button type="button" class="chip active" data-type="Wrong result" role="radio" aria-checked="true">Wrong result</button>
-        <button type="button" class="chip" data-type="Bug" role="radio" aria-checked="false">Something is broken</button>
-        <button type="button" class="chip" data-type="Idea" role="radio" aria-checked="false">Feature idea</button>
-        <button type="button" class="chip" data-type="Design" role="radio" aria-checked="false">Design</button>
-        <button type="button" class="chip" data-type="Other" role="radio" aria-checked="false">Other</button>
-      </div>
-    </div>
-
-    <div class="field">
-      <span>How happy are you with TNI?</span>
-      <div class="stars" id="fbStars" role="radiogroup" aria-label="Rating from 1 to 5">
-        <button type="button" data-v="1" aria-label="1 star">&#9733;</button><button type="button" data-v="2" aria-label="2 stars">&#9733;</button><button type="button" data-v="3" aria-label="3 stars">&#9733;</button><button type="button" data-v="4" aria-label="4 stars">&#9733;</button><button type="button" data-v="5" aria-label="5 stars">&#9733;</button>
-        <span id="fbStarsText" class="meta"></span>
-      </div>
-    </div>
-
-    <label class="field fb-field"><span>Your message</span>
-      <textarea id="fbMessage" rows="5" class="source-input" maxlength="2000" placeholder="For example: TNI said Real, but this picture is from an AI tool. Here is how I know..."></textarea>
-      <span class="meta" id="fbCount">0 / 2000</span>
-    </label>
-
-    <label class="check-row"><input type="checkbox" id="fbAttach"> Include the result of my last check (file name, answer and confidence; not the file itself)</label>
-
-    <label class="field fb-field"><span>Email for a reply (optional)</span>
-      <input type="email" id="fbEmail" class="source-input" maxlength="120" placeholder="you@example.com"></label>
-
-    <p class="row"><button type="button" id="fbSend">Send feedback</button> <span id="fbStatus" class="meta"></span></p>
-
-    <div id="fbHistoryBox" hidden>
-      <p class="meta fb-hist-title">Feedback you sent from this device</p>
-      <ul id="fbHistory" class="fb-history"></ul>
-    </div>
-  </details>
-
-  </section>
+<div class="sec-card">
+<div aria-hidden="true" class="sec-icon">💻</div>
+<div class="sec-body">
+<strong>Settings on this device</strong>
+<p class="meta">Your theme, language and stored translations. Clearing them puts the theme back to dark and the language back to English.</p>
 </div>
-
+<button class="ghost" id="clearLocal" type="button">Clear</button>
+</div>
+<p class="meta" id="dataStatus"></p>
+</details>
+<details class="info" data-sub="privacy">
+<summary>Privacy</summary>
+<p class="meta">Choose what the app may do with your files and information. These choices are saved on this device.</p>
+<label class="switch-row">
+<span><strong>Let TNI look at my pictures</strong><br/><span class="meta">Needed for TNI's judgment, Compare with TNI, Check sources and translation.</span></span>
+<input checked="" class="switch" id="privClaude" type="checkbox"/>
+</label>
+<label class="switch-row">
+<span><strong>Search the web for my pictures</strong><br/><span class="meta">Needed for Check sources. Search words describing your picture are sent to Parallel Search.</span></span>
+<input checked="" class="switch" id="privWeb" type="checkbox"/>
+</label>
+<label class="switch-row">
+<span><strong>Save my checks to my account</strong><br/><span class="meta">When off, the Save button is hidden and nothing new is stored.</span></span>
+<input checked="" class="switch" id="privSave" type="checkbox"/>
+</label>
+<label class="switch-row">
+<span><strong>Remember theme and language on this device</strong><br/><span class="meta">When off, they are cleared from this browser and reset each time you open the app.</span></span>
+<input checked="" class="switch" id="privRemember" type="checkbox"/>
+</label>
+<p class="meta" id="privStatus"></p>
+<details class="info">
+<summary>What the app stores and sends</summary>
+<ul>
+<li>Your file is read in your browser. It is not stored by this page.</li>
+<li>When allowed, the picture or video frames are sent to TNI's AI when you press a TNI button. TNI's AI is powered by Claude, made by Anthropic.</li>
+<li>Saved checks and your profile are stored under your own account. Nobody else can read them through this page.</li>
+<li>When you change the language, the page text is sent to TNI's AI to be translated.</li>
+<li>Files you upload to Google Lens or TinEye are subject to those sites' own policies.</li>
+</ul>
+</details>
+</details>
+</section>
+<section class="group" hidden="" id="secGeneral">
+<h3 class="group-title">General</h3>
+<div data-sub="language">
+<label class="field-inline">
+<span>Language</span>
+<select aria-label="Choose a language" id="langSelect">
+<option value="English">English</option>
+<option value="Arabic">العربية (Arabic)</option>
+<option value="Spanish">Español (Spanish)</option>
+<option value="French">Français (French)</option>
+<option value="German">Deutsch (German)</option>
+<option value="Italian">Italiano (Italian)</option>
+<option value="Portuguese">Português (Portuguese)</option>
+<option value="Russian">Русский (Russian)</option>
+<option value="Turkish">Türkçe (Turkish)</option>
+<option value="Persian">فارسی (Persian)</option>
+<option value="Urdu">اردو (Urdu)</option>
+<option value="Hindi">हिन्दी (Hindi)</option>
+<option value="Bengali">বাংলা (Bengali)</option>
+<option value="Indonesian">Bahasa Indonesia (Indonesian)</option>
+<option value="Malay">Bahasa Melayu (Malay)</option>
+<option value="Chinese (Simplified)">简体中文 (Chinese, Simplified)</option>
+<option value="Chinese (Traditional)">繁體中文 (Chinese, Traditional)</option>
+<option value="Japanese">日本語 (Japanese)</option>
+<option value="Korean">한국어 (Korean)</option>
+<option value="Hebrew">עברית (Hebrew)</option>
+<option value="Swahili">Kiswahili (Swahili)</option>
+</select>
+</label>
+<p class="meta" id="langStatus"></p>
+</div>
+<div data-sub="theme">
+<label class="field-inline">
+<span>Theme</span>
+<select id="theme">
+<option value="dark">Dark</option>
+<option value="light">Light</option>
+<option value="grey">Grey</option>
+</select>
+</label>
+</div>
+<details class="info" data-sub="connections">
+<summary>Connections</summary>
+<div class="sec-card">
+<div aria-hidden="true" class="sec-icon">🔍</div>
+<div class="sec-body">
+<strong>Parallel Search</strong> <span class="badge badge-wait" id="parallelBadge">Checking...</span>
+<p class="meta">Lets TNI search the web for your picture when you press <strong>Check sources</strong>.</p>
+<p class="meta" id="parallelStatus"></p>
+</div>
+<button class="ghost" id="checkParallel" type="button">Check again</button>
+</div>
+<div class="howto-mini" hidden="" id="parallelHowTo">
+<strong>How to connect it</strong>
+<ol>
+<li>Open your account <strong>Settings</strong>.</li>
+<li>Go to <strong>Connectors</strong> and add <strong>Parallel Search</strong>.</li>
+<li>Finish its sign-in, then come back and press <strong>Check again</strong>.</li>
+</ol>
+</div>
+</details>
+<details class="info" data-sub="reset">
+<summary>Reset to default</summary>
+<p>Puts the app's settings back to how they were at the start: dark theme, English, and no stored translations.</p>
+<p>Your profile, app lock and saved checks are kept.</p>
+<p class="row"><button id="resetDefaults" type="button">Reset to default</button> <button class="ghost" hidden="" id="resetCancel" type="button">Cancel</button></p>
+<p class="meta" id="resetStatus"></p>
+</details>
+<details class="info" data-sub="share">
+<summary>Share</summary>
+<p>Scan this code with a phone camera to open the True News Identifier website: https://ziadbairakdar.github.io/TNI/</p>
+<div class="qr"><svg aria-label="QR code for the True News Identifier website" role="img" viewbox="0 0 296 296" xmlns="http://www.w3.org/2000/svg"><g transform="scale(8)"><path d="M0 0h37v37h-37z" fill="#fff"></path><path d="M4 4.5h7M12 4.5h2M15 4.5h2M18 4.5h1M22 4.5h1M26 4.5h7M4 5.5h1M10 5.5h1M14 5.5h3M20 5.5h2M23 5.5h2M26 5.5h1M32 5.5h1M4 6.5h1M6 6.5h3M10 6.5h1M13 6.5h1M17 6.5h1M21 6.5h4M26 6.5h1M28 6.5h3M32 6.5h1M4 7.5h1M6 7.5h3M10 7.5h1M12 7.5h1M14 7.5h3M18 7.5h1M20 7.5h1M22 7.5h2M26 7.5h1M28 7.5h3M32 7.5h1M4 8.5h1M6 8.5h3M10 8.5h1M12 8.5h2M17 8.5h3M21 8.5h2M24 8.5h1M26 8.5h1M28 8.5h3M32 8.5h1M4 9.5h1M10 9.5h1M12 9.5h3M16 9.5h3M20 9.5h1M22 9.5h3M26 9.5h1M32 9.5h1M4 10.5h7M12 10.5h1M14 10.5h1M16 10.5h1M18 10.5h1M20 10.5h1M22 10.5h1M24 10.5h1M26 10.5h7M12 11.5h2M15 11.5h1M18 11.5h6M4 12.5h1M8 12.5h1M10 12.5h3M14 12.5h1M17 12.5h3M21 12.5h1M23 12.5h1M25 12.5h5M32 12.5h1M5 13.5h4M13 13.5h1M15 13.5h1M20 13.5h1M26 13.5h7M5 14.5h1M8 14.5h4M13 14.5h10M24 14.5h4M32 14.5h1M4 15.5h3M9 15.5h1M14 15.5h4M21 15.5h1M25 15.5h1M29 15.5h1M31 15.5h2M5 16.5h3M9 16.5h4M16 16.5h2M19 16.5h1M21 16.5h1M23 16.5h3M31 16.5h1M5 17.5h1M7 17.5h2M17 17.5h2M20 17.5h3M26 17.5h7M4 18.5h2M9 18.5h2M13 18.5h1M16 18.5h1M19 18.5h3M25 18.5h2M29 18.5h2M32 18.5h1M6 19.5h1M8 19.5h1M12 19.5h1M18 19.5h2M21 19.5h1M24 19.5h1M26 19.5h2M31 19.5h2M8 20.5h1M10 20.5h2M14 20.5h1M16 20.5h3M20 20.5h2M23 20.5h3M31 20.5h1M4 21.5h2M7 21.5h1M9 21.5h1M12 21.5h1M14 21.5h2M20 21.5h1M26 21.5h4M31 21.5h2M8 22.5h4M16 22.5h4M21 22.5h2M24 22.5h2M30 22.5h1M32 22.5h1M8 23.5h1M12 23.5h1M16 23.5h2M21 23.5h3M26 23.5h3M31 23.5h2M4 24.5h4M10 24.5h1M12 24.5h3M16 24.5h2M19 24.5h1M21 24.5h1M24 24.5h6M32 24.5h1M12 25.5h1M14 25.5h1M16 25.5h4M22 25.5h3M28 25.5h1M32 25.5h1M4 26.5h7M12 26.5h1M15 26.5h1M19 26.5h1M23 26.5h2M26 26.5h1M28 26.5h3M32 26.5h1M4 27.5h1M10 27.5h1M15 27.5h1M18 27.5h1M21 27.5h1M23 27.5h2M28 27.5h1M31 27.5h2M4 28.5h1M6 28.5h3M10 28.5h1M12 28.5h1M14 28.5h1M16 28.5h4M21 28.5h9M31 28.5h1M4 29.5h1M6 29.5h3M10 29.5h1M13 29.5h1M16 29.5h2M19 29.5h4M24 29.5h2M32 29.5h1M4 30.5h1M6 30.5h3M10 30.5h1M13 30.5h7M22 30.5h1M29 30.5h4M4 31.5h1M10 31.5h1M13 31.5h1M18 31.5h4M24 31.5h6M31 31.5h2M4 32.5h7M12 32.5h1M14 32.5h3M18 32.5h2M21 32.5h1M24 32.5h1M26 32.5h1M31 32.5h1" stroke="#111"></path></g></svg></div>
+</details>
+<details class="info" data-sub="about">
+<summary>About</summary>
+<p>True News Identifier checks whether an image or video looks AI-generated. It reads the file for AI tags, gives its own opinion on the picture or video frames, and gives you links to find where the file first appeared.</p>
+<p>It does not prove whether something is real or fake. Use it as one signal, and confirm important claims with the original source.</p>
+</details>
+<details class="info" data-sub="aboutus">
+<summary>About us</summary>
+<p>TNI (True News Identifier) helps people check images and videos before they share them. Its AI features are powered by Claude, made by Anthropic.</p>
+</details>
+<details class="info" data-sub="howto">
+<summary>How to use it</summary>
+<div aria-label="Device" class="howto-switch" role="tablist">
+<button aria-selected="true" class="howto-tab active" data-device="phone" role="tab" type="button">Phone</button>
+<button aria-selected="false" class="howto-tab" data-device="laptop" role="tab" type="button">Laptop</button>
+</div>
+<ol class="howto-steps" data-device="phone">
+<li class="howto-step">
+<div class="howto-pic howto-phone"><svg aria-label="Phone, step 1" role="img" viewbox="0 0 110 200"><rect fill="var(--card)" height="194.0" rx="16" stroke="var(--muted)" stroke-width="2" width="104.0" x="3.0" y="3.0"></rect><rect fill="var(--line)" height="5.0" rx="2.5" width="30.0" x="40.0" y="9.0"></rect><text fill="var(--ink)" font-family="-apple-system,system-ui,sans-serif" font-size="5.699999999999999" font-weight="700" text-anchor="start" x="14.6" y="27.6">True News Identifier</text><rect fill="var(--soft)" height="76.5" rx="6" stroke="var(--line)" stroke-dasharray="3 2" stroke-width="1" width="80.8" x="14.6" y="33.6"></rect><path d="M55.0 52.0 l-9.2 9.9 M55.0 52.0 l9.2 9.9 M55.0 52.0 v26.0" fill="none" stroke="var(--accent)" stroke-linecap="round" stroke-width="2.2"></path><text fill="var(--ink)" font-family="-apple-system,system-ui,sans-serif" font-size="4.800000000000001" font-weight="600" text-anchor="middle" x="55.0" y="96.3">Choose File</text><rect fill="var(--line)" height="3.0" rx="2" width="56.6" x="14.6" y="116.1"></rect></svg></div>
+<div class="howto-pic howto-laptop"><svg aria-label="Laptop, step 1" role="img" viewbox="0 0 240 160"><rect fill="var(--card)" height="124.0" rx="8" stroke="var(--muted)" stroke-width="2" width="196.0" x="22.0" y="4.0"></rect><text fill="var(--ink)" font-family="-apple-system,system-ui,sans-serif" font-size="9.71111111111111" font-weight="700" text-anchor="start" x="40.9" y="24.4">True News Identifier</text><rect fill="var(--soft)" height="52.2" rx="6" stroke="var(--line)" stroke-dasharray="3 2" stroke-width="1" width="158.2" x="40.9" y="34.6"></rect><path d="M120.0 47.1 l-6.3 6.8 M120.0 47.1 l6.3 6.8 M120.0 47.1 v17.7" fill="none" stroke="var(--accent)" stroke-linecap="round" stroke-width="2.2"></path><text fill="var(--ink)" font-family="-apple-system,system-ui,sans-serif" font-size="8.177777777777777" font-weight="600" text-anchor="middle" x="120.0" y="77.4">Choose File</text><rect fill="var(--line)" height="5.1" rx="2" width="110.8" x="40.9" y="97.0"></rect><path d="M6 132 H234 L222 152 H18 Z" fill="var(--soft)" stroke="var(--muted)" stroke-linejoin="round" stroke-width="2"></path><rect fill="var(--line)" height="4.0" rx="2" width="36.0" x="102.0" y="134.0"></rect></svg></div>
+<div class="howto-text"><span class="howto-num">1</span><strong>Upload</strong><p>Choose an image or video, or drop it onto the page. On a phone, tap <strong>Choose File</strong> and pick from your photos or files.</p></div>
+</li>
+<li class="howto-step">
+<div class="howto-pic howto-phone"><svg aria-label="Phone, step 2" role="img" viewbox="0 0 110 200"><rect fill="var(--card)" height="194.0" rx="16" stroke="var(--muted)" stroke-width="2" width="104.0" x="3.0" y="3.0"></rect><rect fill="var(--line)" height="5.0" rx="2.5" width="30.0" x="40.0" y="9.0"></rect><text fill="var(--ink)" font-family="-apple-system,system-ui,sans-serif" font-size="5.699999999999999" font-weight="700" text-anchor="start" x="14.6" y="27.6">True News Identifier</text><rect fill="#1e3a5f" height="61.2" rx="3" width="80.8" x="14.6" y="33.6"></rect><circle cx="75.2" cy="52.0" fill="#fbbf24" r="7.3"></circle><path d="M14.6 94.8 L42.9 61.1 L63.1 82.6 L77.6 70.3 L95.4 94.8 Z" fill="#4ade80" opacity=".85"></path><text fill="var(--ai)" font-family="-apple-system,system-ui,sans-serif" font-size="5.1" font-weight="700" text-anchor="start" x="14.6" y="102.6">Some AI tags found</text><rect fill="var(--line)" height="2.7" rx="2" width="72.8" x="14.6" y="106.2"></rect><rect fill="var(--line)" height="2.7" rx="2" width="60.6" x="14.6" y="111.6"></rect><rect fill="var(--line)" height="2.7" rx="2" width="48.5" x="14.6" y="117.0"></rect></svg></div>
+<div class="howto-pic howto-laptop"><svg aria-label="Laptop, step 2" role="img" viewbox="0 0 240 160"><rect fill="var(--card)" height="124.0" rx="8" stroke="var(--muted)" stroke-width="2" width="196.0" x="22.0" y="4.0"></rect><text fill="var(--ink)" font-family="-apple-system,system-ui,sans-serif" font-size="9.71111111111111" font-weight="700" text-anchor="start" x="40.9" y="24.4">True News Identifier</text><rect fill="#1e3a5f" height="41.8" rx="3" width="158.2" x="40.9" y="34.6"></rect><circle cx="159.6" cy="47.1" fill="#fbbf24" r="5.0"></circle><path d="M40.9 76.3 L96.3 53.4 L135.8 68.0 L164.3 59.6 L199.1 76.3 Z" fill="#4ade80" opacity=".85"></path><text fill="var(--ai)" font-family="-apple-system,system-ui,sans-serif" font-size="8.688888888888888" font-weight="700" text-anchor="start" x="40.9" y="89.6">Some AI tags found</text><rect fill="var(--line)" height="4.6" rx="2" width="142.4" x="40.9" y="95.8"></rect><rect fill="var(--line)" height="4.6" rx="2" width="118.7" x="40.9" y="105.0"></rect><rect fill="var(--line)" height="4.6" rx="2" width="94.9" x="40.9" y="114.2"></rect><path d="M6 132 H234 L222 152 H18 Z" fill="var(--soft)" stroke="var(--muted)" stroke-linejoin="round" stroke-width="2"></path><rect fill="var(--line)" height="4.0" rx="2" width="36.0" x="102.0" y="134.0"></rect></svg></div>
+<div class="howto-text"><span class="howto-num">2</span><strong>Read the result</strong><p>TNI reads the file for AI tags and judges the picture itself. It then shows the verdict, AI-generated or real, and how sure it is as a percentage. If it does not start by itself, press <strong>Ask TNI to judge this file</strong>.</p></div>
+</li>
+<li class="howto-step">
+<div class="howto-pic howto-phone"><svg aria-label="Phone, step 3" role="img" viewbox="0 0 110 200"><rect fill="var(--card)" height="194.0" rx="16" stroke="var(--muted)" stroke-width="2" width="104.0" x="3.0" y="3.0"></rect><rect fill="var(--line)" height="5.0" rx="2.5" width="30.0" x="40.0" y="9.0"></rect><text fill="var(--ink)" font-family="-apple-system,system-ui,sans-serif" font-size="5.699999999999999" font-weight="700" text-anchor="start" x="14.6" y="27.6">True News Identifier</text><rect fill="var(--btn)" height="9.6" rx="4.800000000000001" width="50.1" x="14.6" y="33.6"></rect><text fill="var(--btn-ink)" font-family="-apple-system,system-ui,sans-serif" font-size="4.5" font-weight="600" text-anchor="middle" x="39.6" y="40.1">Check sources</text><circle cx="16.4" cy="50.7" fill="var(--accent)" r="1.1"></circle><rect fill="var(--accent)" height="3.0" rx="2" width="64.7" x="19.4" y="49.2"></rect><circle cx="16.4" cy="57.9" fill="var(--accent)" r="1.1"></circle><rect fill="var(--accent)" height="3.0" rx="2" width="55.0" x="19.4" y="56.4"></rect><circle cx="16.4" cy="65.1" fill="var(--accent)" r="1.1"></circle><rect fill="var(--accent)" height="3.0" rx="2" width="45.3" x="19.4" y="63.6"></rect><rect fill="var(--soft)" height="10.8" rx="4" width="80.8" x="14.6" y="72.0"></rect><rect fill="var(--line)" height="2.4" rx="2" width="56.6" x="17.0" y="75.0"></rect><rect fill="var(--line)" height="2.4" rx="2" width="40.4" x="17.0" y="79.2"></rect></svg></div>
+<div class="howto-pic howto-laptop"><svg aria-label="Laptop, step 3" role="img" viewbox="0 0 240 160"><rect fill="var(--card)" height="124.0" rx="8" stroke="var(--muted)" stroke-width="2" width="196.0" x="22.0" y="4.0"></rect><text fill="var(--ink)" font-family="-apple-system,system-ui,sans-serif" font-size="9.71111111111111" font-weight="700" text-anchor="start" x="40.9" y="24.4">True News Identifier</text><rect fill="var(--btn)" height="16.4" rx="8.177777777777777" width="98.1" x="40.9" y="34.6"></rect><text fill="var(--btn-ink)" font-family="-apple-system,system-ui,sans-serif" font-size="7.666666666666666" font-weight="600" text-anchor="middle" x="89.9" y="45.7">Check sources</text><circle cx="43.9" cy="63.7" fill="var(--accent)" r="1.8"></circle><rect fill="var(--accent)" height="5.1" rx="2" width="126.6" x="49.1" y="61.2"></rect><circle cx="43.9" cy="76.0" fill="var(--accent)" r="1.8"></circle><rect fill="var(--accent)" height="5.1" rx="2" width="107.6" x="49.1" y="73.4"></rect><circle cx="43.9" cy="88.2" fill="var(--accent)" r="1.8"></circle><rect fill="var(--accent)" height="5.1" rx="2" width="88.6" x="49.1" y="85.7"></rect><rect fill="var(--soft)" height="18.4" rx="4" width="158.2" x="40.9" y="100.0"></rect><rect fill="var(--line)" height="4.1" rx="2" width="110.8" x="45.0" y="105.1"></rect><rect fill="var(--line)" height="4.1" rx="2" width="79.1" x="45.0" y="112.3"></rect><path d="M6 132 H234 L222 152 H18 Z" fill="var(--soft)" stroke="var(--muted)" stroke-linejoin="round" stroke-width="2"></path><rect fill="var(--line)" height="4.0" rx="2" width="36.0" x="102.0" y="134.0"></rect></svg></div>
+<div class="howto-text"><span class="howto-num">3</span><strong>Check sources</strong><p>Press <strong>Check sources</strong>. TNI searches the web for the picture and judges what the sources say. You can also paste the caption from its page and press <strong>Compare with TNI</strong>.</p></div>
+</li>
+<li class="howto-step">
+<div class="howto-pic howto-phone"><svg aria-label="Phone, step 4" role="img" viewbox="0 0 110 200"><rect fill="var(--card)" height="194.0" rx="16" stroke="var(--muted)" stroke-width="2" width="104.0" x="3.0" y="3.0"></rect><rect fill="var(--line)" height="5.0" rx="2.5" width="30.0" x="40.0" y="9.0"></rect><text fill="var(--ink)" font-family="-apple-system,system-ui,sans-serif" font-size="5.699999999999999" font-weight="700" text-anchor="start" x="14.6" y="27.6">True News Identifier</text><rect fill="var(--soft)" height="21.6" rx="5" stroke="var(--line)" stroke-width="1" width="80.8" x="14.6" y="33.6"></rect><text fill="var(--muted)" font-family="-apple-system,system-ui,sans-serif" font-size="3.3000000000000003" font-weight="600" text-anchor="start" x="17.6" y="40.2">FINAL RESULT</text><text fill="var(--ai)" font-family="-apple-system,system-ui,sans-serif" font-size="5.699999999999999" font-weight="700" text-anchor="start" x="17.6" y="48.6">Likely AI-generated</text><rect fill="var(--btn)" height="9.6" rx="4.800000000000001" width="50.1" x="14.6" y="60.6"></rect><text fill="var(--btn-ink)" font-family="-apple-system,system-ui,sans-serif" font-size="4.32" font-weight="600" text-anchor="middle" x="39.6" y="67.1">Save this check</text></svg></div>
+<div class="howto-pic howto-laptop"><svg aria-label="Laptop, step 4" role="img" viewbox="0 0 240 160"><rect fill="var(--card)" height="124.0" rx="8" stroke="var(--muted)" stroke-width="2" width="196.0" x="22.0" y="4.0"></rect><text fill="var(--ink)" font-family="-apple-system,system-ui,sans-serif" font-size="9.71111111111111" font-weight="700" text-anchor="start" x="40.9" y="24.4">True News Identifier</text><rect fill="var(--soft)" height="36.8" rx="5" stroke="var(--line)" stroke-width="1" width="158.2" x="40.9" y="34.6"></rect><text fill="var(--muted)" font-family="-apple-system,system-ui,sans-serif" font-size="5.622222222222223" font-weight="600" text-anchor="start" x="46.0" y="45.8">FINAL RESULT</text><text fill="var(--ai)" font-family="-apple-system,system-ui,sans-serif" font-size="9.71111111111111" font-weight="700" text-anchor="start" x="46.0" y="60.1">Likely AI-generated</text><rect fill="var(--btn)" height="16.4" rx="8.177777777777777" width="98.1" x="40.9" y="80.6"></rect><text fill="var(--btn-ink)" font-family="-apple-system,system-ui,sans-serif" font-size="7.359999999999999" font-weight="600" text-anchor="middle" x="89.9" y="91.7">Save this check</text><path d="M6 132 H234 L222 152 H18 Z" fill="var(--soft)" stroke="var(--muted)" stroke-linejoin="round" stroke-width="2"></path><rect fill="var(--line)" height="4.0" rx="2" width="36.0" x="102.0" y="134.0"></rect></svg></div>
+<div class="howto-text"><span class="howto-num">4</span><strong>Final result</strong><p>The <strong>Final result</strong> is at the top of the result. If the percentage is between 50 and 59, TNI offers an optional deeper search where you can add where you saw the file. Press <strong>Save this check</strong> to keep it, or <strong>Done</strong> to check another file.</p></div>
+</li>
+</ol>
+</details>
+<details class="info" data-sub="limits">
+<summary>Limits</summary>
+<ul>
+<li>Images up to 50 MB (JPG, PNG, WEBP). Videos up to 500 MB (MP4, MOV, WEBM).</li>
+<li>Files over 20 MB are checked for tags at the start and end only.</li>
+<li>Videos are checked from three still frames, so short or fast clips may be judged less accurately.</li>
+<li>The source check only sees what the web search returns, so it can miss the original.</li>
+<li>The percentage is TNI's own confidence in its answer, not a measured score. The final result is its judgment based on the evidence shown, so it can be wrong.</li>
+<li>The Free plan includes 10 checks in total. Paid plans in this demo only change the number of checks; no payment is taken.</li>
+</ul>
+</details>
+<details class="info" data-sub="feedback">
+<summary>Feedback</summary>
+<p>Tell us what works, what doesn't, and what you'd like next. Every message is read by the TNI team.</p>
+<div class="field">
+<span>What is it about?</span>
+<div aria-label="Feedback type" class="chip-row" id="fbType" role="radiogroup">
+<button aria-checked="true" class="chip active" data-type="Wrong result" role="radio" type="button">Wrong result</button>
+<button aria-checked="false" class="chip" data-type="Bug" role="radio" type="button">Something is broken</button>
+<button aria-checked="false" class="chip" data-type="Idea" role="radio" type="button">Feature idea</button>
+<button aria-checked="false" class="chip" data-type="Design" role="radio" type="button">Design</button>
+<button aria-checked="false" class="chip" data-type="Other" role="radio" type="button">Other</button>
+</div>
+</div>
+<div class="field">
+<span>How happy are you with TNI?</span>
+<div aria-label="Rating from 1 to 5" class="stars" id="fbStars" role="radiogroup">
+<button aria-label="1 star" data-v="1" type="button">★</button><button aria-label="2 stars" data-v="2" type="button">★</button><button aria-label="3 stars" data-v="3" type="button">★</button><button aria-label="4 stars" data-v="4" type="button">★</button><button aria-label="5 stars" data-v="5" type="button">★</button>
+<span class="meta" id="fbStarsText"></span>
+</div>
+</div>
+<label class="field fb-field"><span>Your message</span>
+<textarea class="source-input" id="fbMessage" maxlength="2000" placeholder="For example: TNI said Real, but this picture is from an AI tool. Here is how I know..." rows="5"></textarea>
+<span class="meta" id="fbCount">0 / 2000</span>
+</label>
+<label class="check-row"><input id="fbAttach" type="checkbox"/> Include the result of my last check (file name, answer and confidence; not the file itself)</label>
+<label class="field fb-field"><span>Email for a reply (optional)</span>
+<input class="source-input" id="fbEmail" maxlength="120" placeholder="you@example.com" type="email"/></label>
+<p class="row"><button id="fbSend" type="button">Send feedback</button> <span class="meta" id="fbStatus"></span></p>
+<div hidden="" id="fbHistoryBox">
+<p class="meta fb-hist-title">Feedback you sent from this device</p>
+<ul class="fb-history" id="fbHistory"></ul>
+</div>
+</details>
+</section>
+</div>
 <div id="mainView">
-<button id="doneButton" type="button" class="done-fab" hidden>Done</button>
-<p id="usageLine" class="usage-line"><span id="usageText"></span> <button type="button" id="usagePlans" class="linkish">See plans</button></p>
-<div id="drop" class="drop">
-  <input type="file" id="file" accept="image/png,image/jpeg,image/webp,video/mp4,video/quicktime,video/webm">
-  <p class="meta">JPG, PNG or WEBP up to 50 MB, or MP4, MOV or WEBM up to 500 MB. You can also drop a file here.</p>
+<button class="done-fab" hidden="" id="doneButton" type="button">Done</button>
+<p class="usage-line" id="usageLine"><span id="usageText"></span> <button class="linkish" id="usagePlans" type="button">See plans</button></p>
+<div class="drop" id="drop">
+<input accept="image/png,image/jpeg,image/webp,video/mp4,video/quicktime,video/webm" id="file" type="file"/>
+<p class="meta">JPG, PNG or WEBP up to 50 MB, or MP4, MOV or WEBM up to 500 MB. You can also drop a file here.</p>
 </div>
-
-<p id="error" class="err" hidden></p>
-
-<div id="result" class="card" hidden>
-  <div id="finalVerdict" class="final" hidden>
-    <p class="final-heading">Final result</p>
-    <p id="finalLabel" class="final-label"></p>
-    <p id="finalBasis" class="meta"></p>
-    <div id="deeperBox" class="deeper" hidden>
-      <p class="deeper-title">TNI is not sure yet. Can you tell it more? (optional)</p>
-      <p class="meta">The answer is close to 50/50. Anything you know about this file helps TNI search deeper.</p>
-      <label class="field"><span>Where did you see it?</span>
-        <input type="text" id="deepWhere" class="source-input" maxlength="200" placeholder="For example: a WhatsApp group, an X post, a news site"></label>
-      <label class="field"><span>What does it claim to show?</span>
-        <textarea id="deepClaim" rows="2" class="source-input" maxlength="600" placeholder="The caption or the story that came with it"></textarea></label>
-      <label class="field"><span>When and where did it supposedly happen?</span>
-        <input type="text" id="deepWhen" class="source-input" maxlength="200" placeholder="For example: Muscat, 10 December 2026"></label>
-      <label class="field"><span>Link to where you found it (optional)</span>
-        <input type="url" id="deepLink" class="source-input" maxlength="500" placeholder="https://..."></label>
-      <p class="row"><button type="button" id="deepSearch">Search deeper</button> <button type="button" id="deepSkip" class="ghost">No thanks</button> <span id="deepStatus" class="meta"></span></p>
-      <ul id="deepLinks" class="meta"></ul>
-      <p id="deepResult" class="judgment" hidden></p>
-    </div>
-  </div>
-  <div class="stage">
-    <img id="preview" class="preview" alt="Uploaded image">
-    <video id="previewVideo" class="preview" controls muted hidden></video>
-  </div>
-  <p id="verdict" class="verdict"></p>
-  <p id="summary"></p>
-
-  <h3>TNI's judgment</h3>
-  <p class="meta">TNI looks at the picture (or video frames) and gives its opinion. It is not a detector and can be wrong.</p>
-  <button id="judge" type="button" disabled>Ask TNI to judge this file</button>
-  <p id="judgment" class="judgment"></p>
-
-  <h3>Signals in the file</h3>
-  <ul id="signals"></ul>
-
-  <h3>Find the original source</h3>
-  <p class="meta">Open a link below and upload the same file there:</p>
-  <ul>
-    <li><a href="https://lens.google.com/upload" target="_blank" rel="noopener noreferrer">Google Lens</a></li>
-    <li><a href="https://tineye.com/" target="_blank" rel="noopener noreferrer">TinEye</a> (also shows when each copy was first crawled)</li>
-  </ul>
-  <ol>
-    <li>Open the pages that match, and find the one that published the file first.</li>
-    <li>Check that its caption, date and photo credit match what you were told.</li>
-    <li>If that page says the file was made with AI, treat that as the source.</li>
-  </ol>
-
-  <h3>Main source</h3>
-  <p class="meta">If you know the page where this first appeared, paste its link here (it must start with https://).</p>
-  <input type="url" id="mainSourceInput" class="source-input" placeholder="https://example.com/page">
-  <p id="mainSource" class="meta"></p>
-
-  <h3>Check the source with TNI</h3>
-  <p class="meta">Paste the caption or text from the page the image came from. TNI checks whether the picture matches that text. It cannot open the page itself.</p>
-  <textarea id="sourceText" rows="4" class="source-input" placeholder="Paste the caption or article text here"></textarea>
-  <p><button id="compareSource" type="button" disabled>Compare with TNI</button></p>
-  <p id="compareResult" class="judgment"></p>
-
-  <h3>Check sources automatically</h3>
-  <p class="meta">The page searches the web for this picture, reads what it finds, and TNI judges what those sources say. This is a judgment based on the sources found, not proof.</p>
-  <p><button id="checkSources" type="button" disabled>Check sources</button></p>
-  <ul id="sourceLinks" class="meta"></ul>
-  <p id="sourceCheckResult" class="judgment"></p>
-
-  <div class="saverow">
-    <button id="saveCheck" type="button" disabled>Save this check</button>
-    <span id="saveStatus" class="meta"></span>
-  </div>
-
+<p class="err" hidden="" id="error"></p>
+<div class="card" hidden="" id="result">
+<div class="final" hidden="" id="finalVerdict">
+<p class="final-heading">Final result</p>
+<p class="final-label" id="finalLabel"></p>
+<p class="meta" id="finalBasis"></p>
+<div class="deeper" hidden="" id="deeperBox">
+<p class="deeper-title">TNI is not sure yet. Can you tell it more? (optional)</p>
+<p class="meta">The answer is close to 50/50. Anything you know about this file helps TNI search deeper.</p>
+<label class="field"><span>Where did you see it?</span>
+<input class="source-input" id="deepWhere" maxlength="200" placeholder="For example: a WhatsApp group, an X post, a news site" type="text"/></label>
+<label class="field"><span>What does it claim to show?</span>
+<textarea class="source-input" id="deepClaim" maxlength="600" placeholder="The caption or the story that came with it" rows="2"></textarea></label>
+<label class="field"><span>When and where did it supposedly happen?</span>
+<input class="source-input" id="deepWhen" maxlength="200" placeholder="For example: Muscat, 10 December 2026" type="text"/></label>
+<label class="field"><span>Link to where you found it (optional)</span>
+<input class="source-input" id="deepLink" maxlength="500" placeholder="https://..." type="url"/></label>
+<p class="row"><button id="deepSearch" type="button">Search deeper</button> <button class="ghost" id="deepSkip" type="button">No thanks</button> <span class="meta" id="deepStatus"></span></p>
+<ul class="meta" id="deepLinks"></ul>
+<p class="judgment" hidden="" id="deepResult"></p>
 </div>
-
-<div id="accountCard" class="card">
-  <h3 style="margin-top:0">Your saved checks</h3>
-  <p id="accountNote" class="meta">Checking your sign-in...</p>
-  <ul id="savedList" class="saved"></ul>
 </div>
-
+<div class="stage">
+<img alt="Uploaded image" class="preview" id="preview"/>
+<video class="preview" controls="" hidden="" id="previewVideo" muted=""></video>
+</div>
+<p class="verdict" id="verdict"></p>
+<p id="summary"></p>
+<h3>TNI's judgment</h3>
+<p class="meta">TNI looks at the picture (or video frames) and gives its opinion. It is not a detector and can be wrong.</p>
+<button disabled="" id="judge" type="button">Ask TNI to judge this file</button>
+<p class="judgment" id="judgment"></p>
+<h3>Signals in the file</h3>
+<ul id="signals"></ul>
+<h3>Find the original source</h3>
+<p class="meta">Open a link below and upload the same file there:</p>
+<ul>
+<li><a href="https://lens.google.com/upload" rel="noopener noreferrer" target="_blank">Google Lens</a></li>
+<li><a href="https://tineye.com/" rel="noopener noreferrer" target="_blank">TinEye</a> (also shows when each copy was first crawled)</li>
+</ul>
+<ol>
+<li>Open the pages that match, and find the one that published the file first.</li>
+<li>Check that its caption, date and photo credit match what you were told.</li>
+<li>If that page says the file was made with AI, treat that as the source.</li>
+</ol>
+<h3>Main source</h3>
+<p class="meta">If you know the page where this first appeared, paste its link here (it must start with https://).</p>
+<input class="source-input" id="mainSourceInput" placeholder="https://example.com/page" type="url"/>
+<p class="meta" id="mainSource"></p>
+<h3>Check the source with TNI</h3>
+<p class="meta">Paste the caption or text from the page the image came from. TNI checks whether the picture matches that text. It cannot open the page itself.</p>
+<textarea class="source-input" id="sourceText" placeholder="Paste the caption or article text here" rows="4"></textarea>
+<p><button disabled="" id="compareSource" type="button">Compare with TNI</button></p>
+<p class="judgment" id="compareResult"></p>
+<h3>Check sources automatically</h3>
+<p class="meta">The page searches the web for this picture, reads what it finds, and TNI judges what those sources say. This is a judgment based on the sources found, not proof.</p>
+<p><button disabled="" id="checkSources" type="button">Check sources</button></p>
+<ul class="meta" id="sourceLinks"></ul>
+<p class="judgment" id="sourceCheckResult"></p>
+<div class="saverow">
+<button disabled="" id="saveCheck" type="button">Save this check</button>
+<span class="meta" id="saveStatus"></span>
+</div>
+</div>
+<div class="card" id="accountCard">
+<h3 style="margin-top:0">Your saved checks</h3>
+<p class="meta" id="accountNote">Checking your sign-in...</p>
+<ul class="saved" id="savedList"></ul>
+</div>
 <p class="disclaimer">This is a signal, not proof. A file can lose its tags, and a missing tag does not prove a file is real. Confirm important claims with the original publisher.</p>
 <p class="version-line" style="text-align:left;margin:1.2rem 0 0 calc(50% - 50vw + .8rem);font-size:.7rem;color:var(--muted)">Version TNI 1.9</p>
 </div>
-
+<script>(function(){var g=document.getElementById.bind(document);var h=document.createElement("div");document.getElementById=function(i){var e=g(i);if(e)return e;e=document.createElement("div");e.hidden=true;h.appendChild(e);return e;};})();</script>
 <script>
 // Privacy choices, kept on this device. Each is on unless the person turned it off.
 var PRIVACY_KEY = "trueNewsIdentifier.privacy";
