@@ -554,7 +554,8 @@
           <input type="password" id="pwCurrent" class="source-input" placeholder="Current password" autocomplete="current-password" maxlength="128">
           <input type="password" id="pwNew" class="source-input" placeholder="New password (at least 8 characters)" autocomplete="new-password" maxlength="128">
           <input type="password" id="pwNew2" class="source-input" placeholder="Repeat new password" autocomplete="new-password" maxlength="128">
-          <p class="row"><button type="submit">Change password</button></p>
+          <p class="meta" id="pwButtonNote">Your password changes only when you press the Change password button below. Nothing changes automatically.</p>
+          <p class="row"><button type="button" id="pwChange">Change password</button></p>
         </form>
         <p class="row" id="pwLoginRow" hidden><button type="button" id="pwLogin" class="ghost">Log in</button></p>
         <p id="pwStatus" class="meta"></p>
@@ -563,7 +564,7 @@
       <div class="sec-card">
         <div class="sec-icon" aria-hidden="true">&#128100;</div>
         <div class="sec-body">
-          <strong>Passkeys</strong> <span class="badge badge-wait">Not available yet</span>
+          <strong>Passkeys</strong> <span class="badge badge-wait">(Coming soon)</span>
           <p class="meta">Signing in with Face ID, Touch ID or a security key is not available in TNI yet. Use your email and password for now.</p>
         </div>
       </div>
@@ -3048,8 +3049,8 @@ function updatePasswordCard() {
 
 document.getElementById("pwLogin").addEventListener("click", function () { openAuth("login"); });
 
-document.getElementById("pwForm").addEventListener("submit", async function (e) {
-  e.preventDefault();
+document.getElementById("pwForm").addEventListener("submit", function (e) { e.preventDefault(); });
+document.getElementById("pwChange").addEventListener("click", async function () {
   var status = document.getElementById("pwStatus");
   var acct = currentLocalAccount();
   if (!acct) { updatePasswordCard(); return; }
@@ -3073,7 +3074,7 @@ document.getElementById("pwForm").addEventListener("submit", async function (e) 
     status.textContent = "Could not change the password: " + errorText(err);
     return;
   }
-  this.reset();
+  document.getElementById("pwForm").reset();
   status.textContent = "Password changed.";
 });
 
