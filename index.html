@@ -383,7 +383,7 @@
       <span class="plan-badge">Most popular</span><h3 class="plan-name">Max Pro</h3>
       <p class="plan-price"><span class="plan-amount">5.900</span> <span class="plan-cur">OMR / month</span></p>
       <p class="meta plan-sub">500 checks a month</p>
-      <ul class="plan-feats"><li>500 checks a month</li><li>Everything in Pro</li><li>Check sources on the web</li><li>Deeper search on close calls</li><li>Videos up to 500 MB</li></ul>
+      <ul class="plan-feats"><li>500 checks a month</li><li>Everything in Pro</li><li>Deeper search on close calls</li><li>Videos up to 500 MB</li></ul>
       <button type="button" class="plan-choose" data-plan="maxpro">Choose Max Pro</button>
     </div>
     <div class="plan plan-premium" data-plan="premium">
@@ -627,10 +627,10 @@
       <p class="meta">Choose what the app may do with your files and information. These choices are saved on this device.</p>
 
       <label class="switch-row">
-        <span><strong>Let TNI look at my pictures</strong><br><span class="meta">Needed for TNI's judgment, Compare with TNI, Check sources and translation.</span></span>
+        <span><strong>Let TNI look at my pictures</strong><br><span class="meta">Needed for TNI's judgment, Compare with TNI and translation.</span></span>
         <input type="checkbox" id="privClaude" class="switch" checked>
       </label>
-      <label class="switch-row">
+      <label class="switch-row" hidden>
         <span><strong>Search the web for my pictures</strong><br><span class="meta">Needed for Check sources. Search words describing your picture are sent to Parallel Search.</span></span>
         <input type="checkbox" id="privWeb" class="switch" checked>
       </label>
@@ -699,7 +699,7 @@
     </label>
     </div>
 
-    <details class="info" data-sub="connections">
+    <details class="info" data-sub="connections" hidden>
       <summary>Connections</summary>
       <div class="sec-card">
         <div class="sec-icon" aria-hidden="true">&#128269;</div>
@@ -763,14 +763,9 @@
         <div class="howto-text"><span class="howto-num">2</span><strong>Read the result</strong><p>TNI reads the file for AI tags and judges the picture itself. It then shows the verdict, AI-generated or real, and how sure it is as a percentage. If it does not start by itself, press <strong>Ask TNI to judge this file</strong>.</p></div>
       </li>
       <li class="howto-step">
-        <div class="howto-pic howto-phone"><svg viewBox="0 0 110 200" role="img" aria-label="Phone, step 3"><rect x="3.0" y="3.0" width="104.0" height="194.0" rx="16" fill="var(--card)" stroke="var(--muted)" stroke-width="2"/><rect x="40.0" y="9.0" width="30.0" height="5.0" rx="2.5" fill="var(--line)"/><text x="14.6" y="27.6" font-size="5.699999999999999" fill="var(--ink)" font-weight="700" text-anchor="start" font-family="-apple-system,system-ui,sans-serif">True News Identifier</text><rect x="14.6" y="33.6" width="50.1" height="9.6" rx="4.800000000000001" fill="var(--btn)"/><text x="39.6" y="40.1" font-size="4.5" fill="var(--btn-ink)" font-weight="600" text-anchor="middle" font-family="-apple-system,system-ui,sans-serif">Check sources</text><circle cx="16.4" cy="50.7" r="1.1" fill="var(--accent)"/><rect x="19.4" y="49.2" width="64.7" height="3.0" rx="2" fill="var(--accent)"/><circle cx="16.4" cy="57.9" r="1.1" fill="var(--accent)"/><rect x="19.4" y="56.4" width="55.0" height="3.0" rx="2" fill="var(--accent)"/><circle cx="16.4" cy="65.1" r="1.1" fill="var(--accent)"/><rect x="19.4" y="63.6" width="45.3" height="3.0" rx="2" fill="var(--accent)"/><rect x="14.6" y="72.0" width="80.8" height="10.8" rx="4" fill="var(--soft)"/><rect x="17.0" y="75.0" width="56.6" height="2.4" rx="2" fill="var(--line)"/><rect x="17.0" y="79.2" width="40.4" height="2.4" rx="2" fill="var(--line)"/></svg></div>
-        <div class="howto-pic howto-laptop"><svg viewBox="0 0 240 160" role="img" aria-label="Laptop, step 3"><rect x="22.0" y="4.0" width="196.0" height="124.0" rx="8" fill="var(--card)" stroke="var(--muted)" stroke-width="2"/><text x="40.9" y="24.4" font-size="9.71111111111111" fill="var(--ink)" font-weight="700" text-anchor="start" font-family="-apple-system,system-ui,sans-serif">True News Identifier</text><rect x="40.9" y="34.6" width="98.1" height="16.4" rx="8.177777777777777" fill="var(--btn)"/><text x="89.9" y="45.7" font-size="7.666666666666666" fill="var(--btn-ink)" font-weight="600" text-anchor="middle" font-family="-apple-system,system-ui,sans-serif">Check sources</text><circle cx="43.9" cy="63.7" r="1.8" fill="var(--accent)"/><rect x="49.1" y="61.2" width="126.6" height="5.1" rx="2" fill="var(--accent)"/><circle cx="43.9" cy="76.0" r="1.8" fill="var(--accent)"/><rect x="49.1" y="73.4" width="107.6" height="5.1" rx="2" fill="var(--accent)"/><circle cx="43.9" cy="88.2" r="1.8" fill="var(--accent)"/><rect x="49.1" y="85.7" width="88.6" height="5.1" rx="2" fill="var(--accent)"/><rect x="40.9" y="100.0" width="158.2" height="18.4" rx="4" fill="var(--soft)"/><rect x="45.0" y="105.1" width="110.8" height="4.1" rx="2" fill="var(--line)"/><rect x="45.0" y="112.3" width="79.1" height="4.1" rx="2" fill="var(--line)"/><path d="M6 132 H234 L222 152 H18 Z" fill="var(--soft)" stroke="var(--muted)" stroke-width="2" stroke-linejoin="round"/><rect x="102.0" y="134.0" width="36.0" height="4.0" rx="2" fill="var(--line)"/></svg></div>
-        <div class="howto-text"><span class="howto-num">3</span><strong>Check sources</strong><p>Press <strong>Check sources</strong>. TNI searches the web for the picture and judges what the sources say. You can also paste the caption from its page and press <strong>Compare with TNI</strong>.</p></div>
-      </li>
-      <li class="howto-step">
         <div class="howto-pic howto-phone"><svg viewBox="0 0 110 200" role="img" aria-label="Phone, step 4"><rect x="3.0" y="3.0" width="104.0" height="194.0" rx="16" fill="var(--card)" stroke="var(--muted)" stroke-width="2"/><rect x="40.0" y="9.0" width="30.0" height="5.0" rx="2.5" fill="var(--line)"/><text x="14.6" y="27.6" font-size="5.699999999999999" fill="var(--ink)" font-weight="700" text-anchor="start" font-family="-apple-system,system-ui,sans-serif">True News Identifier</text><rect x="14.6" y="33.6" width="80.8" height="21.6" rx="5" fill="var(--soft)" stroke="var(--line)" stroke-width="1"/><text x="17.6" y="40.2" font-size="3.3000000000000003" fill="var(--muted)" font-weight="600" text-anchor="start" font-family="-apple-system,system-ui,sans-serif">FINAL RESULT</text><text x="17.6" y="48.6" font-size="5.699999999999999" fill="var(--ai)" font-weight="700" text-anchor="start" font-family="-apple-system,system-ui,sans-serif">Likely AI-generated</text><rect x="14.6" y="60.6" width="50.1" height="9.6" rx="4.800000000000001" fill="var(--btn)"/><text x="39.6" y="67.1" font-size="4.32" fill="var(--btn-ink)" font-weight="600" text-anchor="middle" font-family="-apple-system,system-ui,sans-serif">Save this check</text></svg></div>
         <div class="howto-pic howto-laptop"><svg viewBox="0 0 240 160" role="img" aria-label="Laptop, step 4"><rect x="22.0" y="4.0" width="196.0" height="124.0" rx="8" fill="var(--card)" stroke="var(--muted)" stroke-width="2"/><text x="40.9" y="24.4" font-size="9.71111111111111" fill="var(--ink)" font-weight="700" text-anchor="start" font-family="-apple-system,system-ui,sans-serif">True News Identifier</text><rect x="40.9" y="34.6" width="158.2" height="36.8" rx="5" fill="var(--soft)" stroke="var(--line)" stroke-width="1"/><text x="46.0" y="45.8" font-size="5.622222222222223" fill="var(--muted)" font-weight="600" text-anchor="start" font-family="-apple-system,system-ui,sans-serif">FINAL RESULT</text><text x="46.0" y="60.1" font-size="9.71111111111111" fill="var(--ai)" font-weight="700" text-anchor="start" font-family="-apple-system,system-ui,sans-serif">Likely AI-generated</text><rect x="40.9" y="80.6" width="98.1" height="16.4" rx="8.177777777777777" fill="var(--btn)"/><text x="89.9" y="91.7" font-size="7.359999999999999" fill="var(--btn-ink)" font-weight="600" text-anchor="middle" font-family="-apple-system,system-ui,sans-serif">Save this check</text><path d="M6 132 H234 L222 152 H18 Z" fill="var(--soft)" stroke="var(--muted)" stroke-width="2" stroke-linejoin="round"/><rect x="102.0" y="134.0" width="36.0" height="4.0" rx="2" fill="var(--line)"/></svg></div>
-        <div class="howto-text"><span class="howto-num">4</span><strong>Final result</strong><p>The <strong>Final result</strong> is at the top of the result. If the percentage is between 50 and 59, TNI offers an optional deeper search where you can add where you saw the file. Press <strong>Save this check</strong> to keep it, or <strong>Done</strong> to check another file.</p></div>
+        <div class="howto-text"><span class="howto-num">3</span><strong>Final result</strong><p>The <strong>Final result</strong> is at the top of the result. If the percentage is between 50 and 59, TNI offers an optional deeper search where you can add where you saw the file. Press <strong>Save this check</strong> to keep it, or <strong>Done</strong> to check another file.</p></div>
       </li>
     </ol>
   </details>
@@ -781,7 +776,6 @@
       <li>Images up to 50 MB (JPG, PNG, WEBP). Videos up to 500 MB (MP4, MOV, WEBM).</li>
       <li>Files over 20 MB are checked for tags at the start and end only.</li>
       <li>Videos are checked from three still frames, so short or fast clips may be judged less accurately.</li>
-      <li>The source check only sees what the web search returns, so it can miss the original.</li>
       <li>The percentage is TNI's own confidence in its answer, not a measured score. The final result is its judgment based on the evidence shown, so it can be wrong.</li>
       <li>The Free plan includes 10 checks in total. Paid plans in this demo only change the number of checks; no payment is taken.</li>
     </ul>
@@ -874,11 +868,11 @@
   <p><button id="compareSource" type="button" disabled>Compare with TNI</button></p>
   <p id="compareResult" class="judgment"></p>
 
-  <h3>Check sources automatically</h3>
+  <div hidden><h3>Check sources automatically</h3>
   <p class="meta">The page searches the web for this picture, reads what it finds, and TNI judges what those sources say. This is a judgment based on the sources found, not proof.</p>
   <p><button id="checkSources" type="button" disabled>Check sources</button></p>
   <ul id="sourceLinks" class="meta"></ul>
-  <p id="sourceCheckResult" class="judgment"></p>
+  <p id="sourceCheckResult" class="judgment"></p></div>
 
   <div id="deeperBox" class="deeper" hidden>
     <h3 id="deeperTitle" style="margin-top:0">Want to be more sure? Add more information (optional)</h3>
@@ -1674,7 +1668,7 @@ function renderFinal() {
   } else if (judgeWord) {
     word = judgeWord;
     conf = judgeConf;
-    basis = "Based on TNI's look at the picture. Press Check sources to also check the web.";
+    basis = "Based on TNI's look at the picture and the tags in the file.";
   } else if (strongTags) {
     word = "AI-GENERATED";
     conf = 95;
@@ -1691,7 +1685,7 @@ function renderFinal() {
       return;
     }
     finalLabel.textContent = "No conclusion yet";
-    finalBasis.textContent = "Press Check sources, or Ask TNI to judge this file.";
+    finalBasis.textContent = "Press Ask TNI to judge this file.";
     document.getElementById("deeperBox").hidden = true;
     return;
   }
@@ -2884,7 +2878,7 @@ document.getElementById("deepSearch").addEventListener("click", async function (
         linksList.appendChild(li);
       });
     } else {
-      status.textContent = "Web search is not connected, so TNI is deciding from the picture and your notes...";
+      status.textContent = "TNI is deciding from the picture and your notes...";
     }
     status.textContent = "Deciding again...";
     var answer = await sampleFn(
