@@ -310,7 +310,6 @@
 <path d="M38.5 38.5 L50 50" stroke="#fff" stroke-linecap="round" stroke-width="6"></path>
 <path d="M21.5 28.5 l4.5 4.5 l8.5 -9" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path>
 </symbol></svg>
-
 <div class="drawer-shade" hidden="" id="drawerShade"></div>
 <aside aria-hidden="true" aria-label="Settings menu" class="drawer" id="drawer">
 <div class="drawer-head">
@@ -318,13 +317,11 @@
 </div>
 <ul class="drawer-list">
 <li><button class="drawer-item" id="drawerHome" type="button">Home</button></li>
-
 <li><button class="drawer-item" id="drawerPlans" type="button">Subscription</button></li>
 <li><button class="drawer-item" data-open="secGeneral" data-sub="language,theme,connections,share,reset" data-title="Preferences" type="button">Preferences</button></li>
 <li>
 <button aria-expanded="false" class="drawer-item drawer-parent" type="button">Security and Privacy<span aria-hidden="true" class="chev"></span></button>
 <ul class="drawer-sub" hidden="">
-
 <li><button class="drawer-item" data-open="secSecurity" data-sub="data" data-title="Your data" type="button">Your data</button></li>
 <li><button class="drawer-item" data-open="secSecurity" data-sub="privacy" data-title="Privacy" type="button">Privacy</button></li>
 </ul>
@@ -347,9 +344,6 @@
 <button class="ghost" hidden="" id="settingsBack" type="button">← Home</button></span>
 <div class="authlinks">
 <button hidden="" id="installApp" type="button">Install as Mac app</button>
-
-
-
 </div>
 </div>
 <div>
@@ -386,16 +380,10 @@
 <p class="plan-status" id="planStatus"></p>
 <p class="meta plan-note">Demo version: choosing a plan turns it on straight away. No payment is taken and no card details are asked for.</p>
 </div>
-
-
-
 <div class="card settings" hidden="" id="settings">
 <h2 class="settings-title" id="settingsTitle">Settings</h2>
-
-
 <section class="group" hidden="" id="secSecurity">
 <h3 class="group-title">Security and privacy</h3>
-
 <details class="info" data-sub="data">
 <summary>Your data</summary>
 <p>Here you can see what TNI keeps about you and delete it. Each button asks you to confirm first.</p>
@@ -452,7 +440,7 @@
 <li>When allowed, the picture or video frames are sent to TNI's AI when you press a TNI button. TNI's AI is powered by Claude, made by Anthropic.</li>
 <li>Saved checks and your profile are stored under your own account. Nobody else can read them through this page.</li>
 <li>When you change the language, the page text is sent to TNI's AI to be translated.</li>
-<li>Files you upload to Google Lens or TinEye are subject to those sites' own policies.</li>
+
 </ul>
 </details>
 </details>
@@ -655,17 +643,10 @@
 <p class="judgment" id="judgment"></p>
 <h3>Signals in the file</h3>
 <ul id="signals"></ul>
-<h3>Find the original source</h3>
-<p class="meta">Open a link below and upload the same file there:</p>
-<ul>
-<li><a href="https://lens.google.com/upload" rel="noopener noreferrer" target="_blank">Google Lens</a></li>
-<li><a href="https://tineye.com/" rel="noopener noreferrer" target="_blank">TinEye</a> (also shows when each copy was first crawled)</li>
-</ul>
-<ol>
-<li>Open the pages that match, and find the one that published the file first.</li>
-<li>Check that its caption, date and photo credit match what you were told.</li>
-<li>If that page says the file was made with AI, treat that as the source.</li>
-</ol>
+
+
+
+
 <h3>Main source</h3>
 <p class="meta">If you know the page where this first appeared, paste its link here (it must start with https://).</p>
 <input class="source-input" id="mainSourceInput" placeholder="https://example.com/page" type="url"/>
